@@ -128,3 +128,39 @@ html:lang(fa) .lightbox-caption,html:lang(fa) .lightbox-close{font-family:var(--
 .legend-grid .legend-cell:last-child ul{grid-template-columns:repeat(3,minmax(0,1fr))}
 .legend-grid .legend-cell:last-child li:last-child{grid-column:1/-1}
 @media(max-width:650px){.legend-grid .legend-cell:last-child ul{grid-template-columns:1fr}}
+
+/* Archived evidence: independent columns, readable findings and a full-width limitations note. */
+#urban-planning-copilot .sheet-top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:16px}
+#urban-planning-copilot h3{margin:0 0 18px;line-height:1.55}
+#urban-planning-copilot .case-intro{max-width:90ch;margin:0 0 26px}
+#urban-planning-copilot .case-intro p{margin:0 0 12px}
+#urban-planning-copilot .copilot-case-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,34px);align-items:start;margin:0}
+#urban-planning-copilot .case-figure{min-width:0;margin:0;background:var(--paper-2);border:1px solid var(--line);border-radius:5px;padding:12px}
+#urban-planning-copilot .case-figure .sheet-img{position:relative;width:100%;height:auto;aspect-ratio:auto;margin:0;overflow:hidden;border:0;border-radius:2px;background:#fff}
+#urban-planning-copilot .case-figure .sheet-img img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center}
+#urban-planning-copilot .case-figure figcaption{font-size:14px;line-height:1.6;margin:11px 3px 1px;color:var(--ink-soft)}
+#urban-planning-copilot .case-figure .sheet-img::after{display:none}
+#urban-planning-copilot .case-findings{min-width:0;align-self:start}
+#urban-planning-copilot .case-findings h4{font-size:18px;line-height:1.5;margin:0 0 12px;color:var(--pine-deep)}
+#urban-planning-copilot .case-facts{display:grid;gap:0;margin:0;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--card)}
+#urban-planning-copilot .case-fact{padding:14px 17px;border-bottom:1px solid var(--line);min-width:0}
+#urban-planning-copilot .case-fact:last-child{border-bottom:0}
+#urban-planning-copilot .case-fact dt{font-size:14px;font-weight:700;color:var(--ink-soft);line-height:1.5;margin:0 0 5px}
+#urban-planning-copilot .case-fact dd{margin:0;display:grid;gap:5px}
+#urban-planning-copilot .case-fact dd strong{display:block;color:var(--pine-deep);font-size:clamp(19px,2vw,25px);line-height:1.45;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+#urban-planning-copilot .case-fact dd span{font-size:16px;line-height:1.65;overflow-wrap:break-word}
+#urban-planning-copilot .case-limit{margin:24px 0 18px;padding:15px 18px;border:1px solid var(--line);border-inline-start:4px solid var(--pine);background:var(--paper-2);line-height:1.8}
+#urban-planning-copilot details{margin-top:20px;padding-top:16px}
+#urban-planning-copilot details p{line-height:1.85}
+html:lang(fa) #urban-planning-copilot :is(.case-findings h4,.case-fact dt,.case-fact dd strong,.case-fact dd span,.case-figure figcaption){font-family:var(--portfolio-fa);line-height:1.8}
+html:lang(fa) #urban-planning-copilot .case-fact dd span{font-size:17px}
+.legend-grid .legend-cell:last-child .mobility-credential{grid-column:1/-1}
+.portfolio-footer .wrap{display:flex;flex-direction:column;align-items:center;gap:20px}
+.back-to-top{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 24px;min-height:48px;border:1px solid var(--pine-deep);border-radius:5px;background:var(--pine-deep);color:var(--card);font-size:16px;font-weight:700;line-height:1.5;text-decoration:none}
+.back-to-top:hover{background:var(--pine);color:var(--card)}
+.back-to-top:focus-visible{outline:3px solid var(--ochre);outline-offset:4px}
+.back-to-top .top-arrow{font-size:22px;line-height:1}
+html:lang(fa) .back-to-top{font-family:var(--portfolio-fa);font-size:17px}
+@media(max-width:850px){#urban-planning-copilot .copilot-case-layout{grid-template-columns:1fr}#urban-planning-copilot .case-figure{max-width:100%}}
+@media(max-width:560px){#urban-planning-copilot .case-figure{padding:8px}#urban-planning-copilot .case-fact{padding:12px 14px}#urban-planning-copilot .case-limit{padding:13px 15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
