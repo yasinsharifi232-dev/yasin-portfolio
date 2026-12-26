@@ -346,7 +346,25 @@
   .copilot-sheet .project-links a{font-family:'IBM Plex Mono',monospace; font-size:12px; text-underline-offset:4px;}
   .copilot-sheet .evidence-note{font-size:12px; margin-top:14px;}
 </style>
-</head>
+<meta name="description" content="Yasin Sharifi — urban planning, GIS, municipal project experience and pedestrian-access research."><link rel="alternate" hreflang="fa" href="fa.html"><style>
+html{scroll-padding-top:95px}
+nav .wrap{gap:16px; height:auto; min-height:64px; padding-top:12px; padding-bottom:12px}
+.navlinks{display:flex; gap:18px; flex-wrap:wrap; justify-content:flex-end}
+.navlinks a{white-space:nowrap; padding:4px 0}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--pine);outline-offset:4px}
+.sheet-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.notes-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.sheet-top{flex-wrap:wrap;gap:8px}.sheet-tag{white-space:normal}.sheet-img{height:auto;aspect-ratio:16/10}
+.sheet-img img{object-fit:contain}
+.project-links{display:flex;flex-wrap:wrap;gap:12px}.project-links a{color:var(--pine-deep);text-underline-offset:3px}
+.evidence-note{color:var(--ink-soft);font-size:13px;margin-top:12px}
+.hero .name{max-width:850px}.archive-intro{margin:0 0 24px;color:var(--ink-soft)}
+.lookup{margin-top:24px;padding-top:12px;border-top:1px dashed var(--line)}
+.lookup summary{cursor:pointer;color:var(--pine-deep);font-weight:600;padding:10px 0}
+.lightbox-close{background:transparent;border:0;color:white;cursor:pointer}
+@media(max-width:720px){html{scroll-padding-top:132px}nav .wrap{display:block}.navlinks{gap:10px 14px;justify-content:flex-start;margin-top:8px;font-size:11px}.wrap{padding-left:20px;padding-right:20px}.hero{padding-top:55px;padding-bottom:58px}.hero-cta{margin-top:22px}.section-head{gap:8px}.geo-form{flex-wrap:wrap}.geo-form input{min-width:0;width:100%}.tb-head{flex-wrap:wrap}.tb-head a{max-width:100%;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style></head>
 <body>
 
 <svg class="contour-bg" viewBox="0 0 1200 1400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
@@ -360,21 +378,7 @@
   </g>
 </svg>
 
-<nav>
-  <div class="wrap">
-    <div class="brand">YASIN <span>SHARIFI</span></div>
-    <div class="navlinks">
-      <a href="#legend">LEGEND</a>
-      <a href="#experience">EXPERIENCE</a>
-      <a href="#projects">SITE INDEX</a>
-      <a href="#notes">FIELD NOTES</a>
-      <a href="#demo">COPILOT</a>
-      <a href="#contact">COORDINATES</a>
-    </div>
-  </div>
-</nav>
-
-<section class="hero">
+<nav aria-label="Primary navigation"><div class="wrap"><div class="brand">YASIN <span>SHARIFI</span></div><div class="navlinks"><a href="#projects">SELECTED WORK</a><a href="#experience">PAID WORK</a><a href="#notes">RESEARCH</a><a href="#demo">COPILOT</a><a href="#legend">SKILLS</a><a href="#archive">ARCHIVE</a><a href="#contact">CONTACT</a><a href="fa.html" lang="fa">فارسی</a></div></div></nav><section class="hero">
   <svg class="compass" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
     <circle cx="50" cy="50" r="46" fill="none" stroke="#1D2B2E" stroke-width="1.2"/>
     <polygon points="50,10 58,50 50,46 42,50" fill="#33604F"/>
@@ -383,21 +387,225 @@
   </svg>
   <div class="wrap">
     <div class="coord-stamp"><span class="dot"></span>35.7219° N, 51.3347° E — TEHRAN, IRAN</div>
-    <h1 class="name">Reading the city<br>as <em>spatial data.</em></h1>
+    <h1 class="name">Urban planning,<br><em>grounded in evidence.</em></h1>
     <p class="role-line">WALKABILITY · SUSTAINABLE MOBILITY · PUBLIC TRANSIT · GIS &amp; SPATIAL ANALYSIS</p>
-    <p class="hero-desc">M.Sc. Urban Planning student at the University of Tehran (B.Sc., Kharazmi University), focused on walkability, sustainable mobility, and public transit — backed by GIS and spatial-analysis skills, including a freelance GIS commission for the Tehran Municipality. I'm also teaching myself to build the small tools that make that work faster.</p>
+    <p class="hero-desc">Yasin Sharifi (Mohammad Yasin Sharifi), M.Sc. Urban Planning student at the University of Tehran. I combine municipal GIS work, urban planning and field research with AI-assisted spatial decision-support prototypes. My focus is pedestrian accessibility, sustainable mobility and evidence-based urban policy.</p>
     <div class="hero-cta">
-      <a href="#projects" class="btn btn-solid">Survey the projects ↓</a>
-      <a href="mailto:yasinsharifi232@gmail.com" class="btn btn-outline">Get in touch</a>
+      <a href="#projects" class="btn btn-solid">See selected work ↓</a>
+      <a href="#demo" class="btn btn-outline">Explore the research tool</a><a href="#contact" class="btn btn-outline">Get in touch</a>
     </div>
   </div>
-</section>
-
-<section class="section" id="legend">
+</section><section class="section" id="demo">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-tag">01 / LEGEND</span>
-      <h2 class="section-title">How to read this map</h2>
+      <span class="section-tag">RESEARCH TOOL</span>
+      <h2 class="section-title">Urban Planning Copilot</h2>
+      <span class="section-sub mono">CASE STUDY · EVIDENCE · DEMO</span>
+    </div>
+    <p class="copilot-intro">An independent, AI-assisted Python/OpenStreetMap research prototype for spatial assessment and expert review. The Shahr-e Rey case below demonstrates the documented model outputs and limitations; the optional place lookup is separate.</p>
+    <article class="sheet copilot-sheet" id="urban-planning-copilot" aria-labelledby="copilot-title">
+        <div class="sheet-top"><span class="sheet-tag">RESEARCH PROTOTYPE · GIS / NETWORK</span><span class="sheet-no">CASE STUDY</span></div>
+        <h3 id="copilot-title">Shahr-e Rey — pedestrian access screening</h3>
+        <div class="copilot-case-layout">
+          <div><div class="sheet-img"><img src="assets/urban-planning-copilot/findings-preview.png" alt="Case-study tables: 59 of 59, 88 of 88 and 164 of 177 mapped destinations connect in the model at 300, 500 and 800 metres" loading="lazy" width="1200" height="675"></div></div>
+          <div>
+        <p><strong>Spatial Urban Assessment &amp; Decision-Support System</strong><br>Pedestrian access screening around Shahr-e Rey Square, Tehran.</p>
+        <p>Service counts alone cannot explain access. This case compares mapped destinations, modelled network connections and route distances across geometric buffers of 300, 500 and 800 metres, using existing OpenStreetMap-based outputs.</p>
+        <ul>
+          <li>500 m: 88/88 mapped destinations connect; mean network distance is 392 m.</li>
+          <li>800 m: 164/177 connect (92.7%); the cause of 13 non-connections is unknown.</li>
+          <li>Aggregate sidewalk-tag information is 1.1% known and 98.9% unknown by reported length.</li>
+        </ul>
+        <p class="evidence-note"><strong>Research limits:</strong> service completeness and physical route quality remain unknown. Field validation has not been performed; operational municipal readiness is not established. Unknown tags do not mean absent sidewalks.</p>
+          </div>
+        </div>
+        <details>
+          <summary>Method, demonstrated capabilities &amp; evidence limits</summary>
+          <p>Spatial and network analysis, scale comparison, denominator checks, provenance review and careful urban interpretation make the results reviewable by planners and GIS teams.</p>
+          <p>Connection ratios use all mapped destinations within each scale. Distance summaries use connected destinations only. A geometric radius is not a network-distance limit; network distance does not establish travel time or safety.</p>
+          <p>Legacy score 100 does not prove sidewalk quality. Empty diagnosis or recommendations do not establish absence of problems. Confidence values of 0.87 and 0.0 differ in the recorded artifact; the cause and resolution remain unproven. Historical ACCESSIBILITY golden equivalence and the scientific runtime version are not established.</p>
+          <p><strong>Next research check:</strong> review the origin and route to the taxi terminal, with reported direct/network distances of 61/433 m. Proposed outputs: photos, an annotated map and a model–observation comparison. This is not a prerequisite for presenting the current case.</p>
+          <p class="evidence-note">Existing outputs; recorded data capture: 2 October 2026 (cached). Documentation: 6 October 2026. No new analytical run. The preview is a presentation table, not a map.</p>
+        </details>
+        <div class="project-links" aria-label="Copilot case-study resources">
+          <a href="assets/urban-planning-copilot/STEP7F_SHAHRE_REY_PORTFOLIO.pdf" target="_blank" rel="noopener">Slides · PDF ↗</a>
+          <a href="assets/urban-planning-copilot/STEP7F_SHAHRE_REY_PORTFOLIO.pptx" download>PowerPoint ↓</a>
+          <a href="assets/urban-planning-copilot/STEP7D_SHAHRE_REY_CASE_STUDY.md" download>Case study · فارسی ↓</a><a href="https://github.com/yasinsharifi232-dev/urban-copilot-showcase" target="_blank" rel="noopener">Additional research showcase ↗</a>
+        </div>
+      </article><details class="lookup"><summary>Optional interactive place-name lookup</summary><div class="demo-panel">
+      <div class="demo-inner">
+        <div class="demo-top">
+          <h3>Place → Coordinates</h3>
+          <span class="status-dot"><i></i>PLACE LOOKUP</span>
+        </div>
+        <p class="demo-desc">This browser widget demonstrates place-name lookup, candidate ranking and grouping of nearby OpenStreetMap results. It does not run the spatial assessment or reproduce the Shahr-e Rey case-study results.</p>
+        <form class="geo-form" id="geoForm">
+          <input type="text" aria-label="Place name" id="geoInput" class="mono" placeholder="e.g. Valiasr Square, Tehran" autocomplete="off">
+          <button type="submit" id="geoBtn">Locate</button>
+        </form>
+        <div class="geo-results" id="geoResults" role="status" aria-live="polite">
+          <span class="geo-hint">→ results will appear here</span>
+        </div>
+        <p class="repo-note">Development stage: place lookup and candidate review. The browser demo queries Nominatim, matches names, ranks candidates and groups nearby OSM results. The research assessment uses separate spatial and network outputs; it is not executed by this widget.</p>
+      </div>
+    </div></details>
+  </div>
+</section><section class="section" id="projects"><div class="wrap"><div class="section-head"><span class="section-tag">SELECTED WORK</span><h2 class="section-title">Selected projects</h2><span class="section-sub mono">PROFESSIONAL · ACADEMIC</span></div><div class="sheet-grid"><div class="sheet">
+        
+        <div class="sheet-top"><span class="sheet-tag">FREELANCE · MUNICIPAL</span></div>
+        <h3>Metro, BRT &amp; Tarehbar Accessibility Analysis</h3>
+        <p>Freelance GIS commission for the Tehran Municipality Center for Communications &amp; International Affairs (Public Opinion Research Unit).</p>
+        <ul>
+          <li>600m &amp; 800m functional radius mapping</li>
+          <li>Metro, BRT &amp; produce-market (Tarehbar) coverage overlay</li>
+          <li>Delivered as Excel dataset + PDF report</li>
+        </ul><p class="evidence-note">Client material not publicly shared pending clearance.</p>
+      </div><div class="sheet">
+        
+        <div class="sheet-top"><span class="sheet-tag">PAID · FACULTY SUPERVISED</span></div>
+        <h3>Land Preparation — Hussein Abad, District 4</h3>
+        <p>Full land-preparation report and site-allocation plan, delivered to Kharazmi University and Tehran Municipality.</p>
+        <ul>
+          <li>End-to-end report, written independently</li>
+          <li>Based on data from a supervising professor</li>
+        </ul><p class="evidence-note">Client material not publicly shared pending clearance.</p>
+      </div><div class="sheet">
+        
+        <div class="sheet-top"><span class="sheet-tag">FACULTY-LED · RECOGNITION</span></div>
+        <h3>Shush Square — Recognition Phase</h3>
+        <p>Paid contribution to the site-recognition phase of a project led by the Faculty of Art &amp; Architecture.</p>
+        <ul>
+          <li>Precedent &amp; architectural-landmark analysis</li>
+          <li>Street cross-sections + creative-activities deck</li>
+        </ul><p class="evidence-note">Client material not publicly shared pending clearance.</p>
+      </div><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/studio-workshop.png" alt="Studio 3 — Walkability Redesign" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">STUDIO 3 · WALKABILITY</span></div>
+        <h3>City Theater–Hafez Street Walkability Redesign</h3>
+        <p>Studio project reworking a central pedestrian corridor around walkability principles.</p>
+        <ul>
+          <li>Proposed parklets &amp; a dedicated bike route</li>
+          <li>Strengthened the public realm around the City Theater</li>
+        </ul>
+      </div><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/haram-street.png" alt="Environmental Psychology Analysis — Haram Street" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">COURSE PROJECT · PSYCHOLOGY</span></div>
+        <h3>Environmental Psychology — Haram Street, Shahr-e Rey</h3>
+        <p>Group coursework project; co-led content and cartographic outputs within a 5-member team.</p>
+        <ul>
+          <li>Multi-layered analysis: physical, perceptual, social, generational</li>
+          <li>Field interviews + behavioral mapping</li>
+        </ul>
+      </div><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/studio-4-nafarabad.png" alt="Studio 4 — Nafarabad Urban Fabric" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">STUDIO 4 · REGENERATION</span></div>
+        <h3>Nafarabad — Deteriorated Urban Fabric</h3>
+        <p>Studio project on regenerating a deteriorated neighborhood fabric.</p>
+        <ul>
+          <li>Explored place branding / urban branding as a regeneration strategy</li>
+        </ul>
+      </div></div></div></section><section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">FIELD RECORD</span>
+      <h2 class="section-title">Paid experience</h2>
+      <span class="section-sub mono">MUNICIPAL · FACULTY-LED</span>
+    </div>
+    <div class="notes-3">
+      <div class="note" style="border-left-color:var(--ochre);">
+        <div class="tagrow">
+          <span class="pill">GIS ANALYST</span>
+          <span class="pill">TEHRAN MUNICIPALITY</span>
+        </div>
+        <h3>GIS Freelance Analyst (2025–26)</h3>
+        <span class="role">Center for Communications &amp; International Affairs — Public Opinion Research Unit</span>
+        <p>Commissioned to evaluate the functional-radius coverage of Metro stations, BRT lines, and municipal produce markets (Tarehbar) against residential parcels across city districts.</p>
+        <ul>
+          <li>600m &amp; 800m functional radius mapping</li>
+          <li>Delivered Excel dataset + PDF report</li>
+        </ul>
+      </div>
+
+      <div class="note" style="border-left-color:var(--ochre);">
+        <div class="tagrow">
+          <span class="pill">PAID COLLABORATION</span>
+          <span class="pill">KHARAZMI UNIVERSITY</span>
+        </div>
+        <h3>Land Preparation — Hussein Abad, District 4 (started early 2025, approx.)</h3>
+        <span class="role">Research Collaboration with a Faculty Supervisor</span>
+        <p>Independently prepared the complete land-preparation report and site-allocation plan, using base data supplied by the supervising professor.</p>
+        <ul>
+          <li>Full report written &amp; site plan produced end-to-end</li>
+          <li>Delivered to Kharazmi University, then Tehran Municipality</li>
+        </ul>
+      </div>
+
+      <div class="note" style="border-left-color:var(--ochre);">
+        <div class="tagrow">
+          <span class="pill">PAID COLLABORATION</span>
+          <span class="pill">FACULTY OF ART &amp; ARCHITECTURE</span>
+        </div>
+        <h3>Shush Square Underground Space — Recognition Phase (started Oct–Nov 2025)</h3>
+        <span class="role">Contributor, under the Faculty's Urban Planning &amp; Architecture Group</span>
+        <p>Contributed to the site-recognition phase of a design project led directly by the faculty's own urban planning and architecture team.</p>
+        <ul>
+          <li>Analyzed precedent projects (e.g. the Sabooniha row) — population, active units, floors</li>
+          <li>Produced street cross-sections</li>
+          <li>Presentation of creative activity proposals</li>
+          <li>Surveyed the area's significant architectural landmarks</li>
+        </ul>
+      </div>
+    </div>
+    
+    <p class="evidence-note">Project descriptions indicate roles and deliverables; client files are not offered for public download.</p>
+    <p style="margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); font-style:italic;">
+      Community engagement — founded and coordinated Sharkopolo, a series of guided urban walks through historic Tehran neighborhoods (Tajrish, Laleh Zaar, Si Tir St.). Organized tours engaging 20–80 participants through 2023–2024, building community engagement with Tehran's urban fabric and neighborhood history within the university and broader public.
+    </p>
+  </div>
+</section><section class="section" id="notes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">FIELD NOTES</span>
+      <h2 class="section-title">Research</h2>
+      <span class="section-sub mono">CO-AUTHORED · INDEPENDENT</span>
+    </div>
+    <div class="notes-3">
+      <div class="note">
+        <div class="tagrow">
+          <span class="pill">PSS-10</span>
+          <span class="pill">COHEN'S D</span>
+          <span class="pill">PRE/POST DESIGN</span>
+        </div>
+        <h3>Biophilic Design of Urban Pedestrian Streets for Reducing Citizens' Stress</h3>
+        <span class="role">Case study: Ostad Shahriar Pedestrian Street, Tehran — Researcher / Co-author</span><p class="evidence-note"><strong>Status:</strong> Conference-format version approved; publication not confirmed.</p>
+        <p>A pre-test/post-test study of biophilic pedestrian environments and perceived stress, measured with the Perceived Stress Scale and read through Attention Restoration Theory and Stress Reduction Theory.</p>
+      </div>
+      <div class="note">
+        <div class="tagrow">
+          <span class="pill">MIXED METHODS</span>
+          <span class="pill">THEMATIC ANALYSIS</span>
+        </div>
+        <h3>Evaluation of Urban Management Performance of Tehran Municipality</h3>
+        <span class="role">From citizens' perspective — Researcher / Co-author</span><p class="evidence-note"><strong>Status:</strong> Unpublished manuscript.</p>
+        <p>Combined quantitative satisfaction scoring with inductive thematic analysis to surface governance issues in transportation, infrastructure, transparency, and resource prioritization — closing with policy-oriented recommendations.</p>
+      </div>
+      <div class="note">
+        <div class="tagrow">
+          <span class="pill">IN PROGRESS</span>
+          <span class="pill">NBS</span>
+          <span class="pill">BIOPHILIC DESIGN</span>
+        </div>
+        <h3>Environmental Regeneration of Haft-e-Tir Square</h3>
+        <span class="role">Independent research — nature-based solutions &amp; biophilic design</span>
+        <p>A self-directed study that pairs a theoretical framework with a field-survey protocol for Haft-e-Tir Square, Tehran. A first desk-based assessment from dated photographs and online map sources is done; the on-site field survey is the next step.</p>
+      </div>
+    </div>
+  </div>
+</section><section class="section" id="legend">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">SKILLS</span>
+      <h2 class="section-title">Methods &amp; tools</h2>
       <span class="section-sub mono">SKILLS &amp; TOOLING</span>
     </div>
     <div class="legend-grid">
@@ -431,89 +639,17 @@
       <div class="legend-cell">
         <h4><span class="swatch sw-4"></span>Software</h4>
         <ul>
-          <li>AutoCAD · CityEngine</li>
+          <li>AutoCAD · planning drafting; CityEngine · visibility analysis</li>
           <li>Adobe Photoshop</li>
-          <li>QGIS-style spatial tools</li>
-          <li>Python (learning — see Copilot)</li>
+          <li>ArcGIS Pro · service-coverage and thematic mapping</li>
+          <li>Python · basic; AI-assisted OSM workflows</li>
         </ul>
       </div>
     </div>
   </div>
-</section>
-
-<section class="section" id="experience">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-tag">02 / FIELD RECORD</span>
-      <h2 class="section-title">Paid experience</h2>
-      <span class="section-sub mono">MUNICIPAL · FACULTY-LED</span>
-    </div>
-    <div class="notes-3">
-      <div class="note" style="border-left-color:var(--ochre);">
-        <div class="tagrow">
-          <span class="pill">GIS ANALYST</span>
-          <span class="pill">TEHRAN MUNICIPALITY</span>
-        </div>
-        <h3>GIS Freelance Analyst</h3>
-        <span class="role">Center for Communications &amp; International Affairs — Public Opinion Research Unit</span>
-        <p>Commissioned to evaluate the functional-radius coverage of Metro stations, BRT lines, and municipal produce markets (Tarehbar) against residential parcels across city districts.</p>
-        <ul>
-          <li>600m &amp; 800m functional radius mapping</li>
-          <li>Delivered Excel dataset + PDF report</li>
-        </ul>
-      </div>
-
-      <div class="note" style="border-left-color:var(--ochre);">
-        <div class="tagrow">
-          <span class="pill">PAID COLLABORATION</span>
-          <span class="pill">KHARAZMI UNIVERSITY</span>
-        </div>
-        <h3>Land Preparation — Hussein Abad, District 4</h3>
-        <span class="role">Research Collaboration with a Faculty Supervisor</span>
-        <p>Independently prepared the complete land-preparation report and site-allocation plan, using base data supplied by the supervising professor.</p>
-        <ul>
-          <li>Full report written &amp; site plan produced end-to-end</li>
-          <li>Delivered to Kharazmi University, then Tehran Municipality</li>
-        </ul>
-      </div>
-
-      <div class="note" style="border-left-color:var(--ochre);">
-        <div class="tagrow">
-          <span class="pill">PAID COLLABORATION</span>
-          <span class="pill">FACULTY OF ART &amp; ARCHITECTURE</span>
-        </div>
-        <h3>Shush Square Underground Space — Recognition Phase</h3>
-        <span class="role">Contributor, under the Faculty's Urban Planning &amp; Architecture Group</span>
-        <p>Contributed to the site-recognition phase of a design project led directly by the faculty's own urban planning and architecture team.</p>
-        <ul>
-          <li>Analyzed precedent projects (e.g. the Sabooniha row) — population, active units, floors</li>
-          <li>Produced street cross-sections</li>
-          <li>Presentation of creative activity proposals</li>
-          <li>Surveyed the area's significant architectural landmarks</li>
-        </ul>
-      </div>
-    </div>
-    <p style="margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); font-style:italic;">
-      Aside — one term's studio instructor also served as Tehran Municipality's Deputy for Urban Planning & Architecture; class discussions with him regularly touched on underground urban space policy and Tehran's emerging TOD framework.
-    </p>
-    <p style="margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); font-style:italic;">
-      Community engagement — founded and coordinated Sharkopolo, a series of guided urban walks through historic Tehran neighborhoods (Tajrish, Laleh Zaar, Si Tir St.). Organized tours engaging 20–80 participants through 2023–2024, building community engagement with Tehran's urban fabric and neighborhood history within the university and broader public.
-    </p>
-  </div>
-</section>
-
-<section class="section" id="projects">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-tag">03 / SITE INDEX</span>
-      <h2 class="section-title">Selected projects</h2>
-      <span class="section-sub mono">SCALE VARIES</span>
-    </div>
-    <div class="sheet-grid">
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/traffic-plan.png" alt="Tehran Traffic Plan Optimization" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">POLICY · MOBILITY</span><span class="sheet-no">SHEET 01</span></div>
+</section><section class="section" id="archive"><div class="wrap"><div class="section-head"><span class="section-tag">PROJECT ARCHIVE</span><h2 class="section-title">Other academic projects</h2><span class="section-sub mono">STUDIOS &amp; COURSEWORK</span></div><p class="archive-intro">Additional coursework and project explorations. Selected professional and research work is prioritised above.</p><div class="sheet-grid"><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/traffic-plan.png" alt="Tehran Traffic Plan Optimization" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">POLICY · MOBILITY</span></div>
         <h3>Tehran Traffic Plan Optimization</h3>
         <p>Strategic examination of Tehran's traffic management system and congestion-reduction policy.</p>
         <ul>
@@ -521,23 +657,9 @@
           <li>Evaluated pricing mechanisms &amp; policy interventions</li>
           <li>Proposed sustainable mobility strategies</li>
         </ul>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/metro-brt-accessibility.png" alt="Metro & BRT Accessibility Analysis" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">FREELANCE · MUNICIPAL</span><span class="sheet-no">SHEET 02</span></div>
-        <h3>Metro, BRT &amp; Tarehbar Accessibility Analysis</h3>
-        <p>Freelance GIS commission for the Tehran Municipality Center for Communications &amp; International Affairs (Public Opinion Research Unit).</p>
-        <ul>
-          <li>600m &amp; 800m functional radius mapping</li>
-          <li>Metro, BRT &amp; produce-market (Tarehbar) coverage overlay</li>
-          <li>Delivered as Excel dataset + PDF report</li>
-        </ul>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/saretakht-analysis.png" alt="Sartakht Neighborhood Analysis" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">NEIGHBORHOOD ANALYSIS</span><span class="sheet-no">SHEET 03</span></div>
+      </div><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/saretakht-analysis.png" alt="Sartakht Neighborhood Analysis" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">NEIGHBORHOOD ANALYSIS</span></div>
         <h3>Sartakht Neighborhood Analysis</h3>
         <p>Neighborhood-scale study of spatial structure, land use, and accessibility.</p>
         <ul>
@@ -545,232 +667,55 @@
           <li>Accessibility &amp; urban-function analysis</li>
           <li>Planning-ready analytical outputs</li>
         </ul>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/shush-square.png" alt="Shush Square Architectural Analysis" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">FACULTY-LED · RECOGNITION</span><span class="sheet-no">SHEET 04</span></div>
-        <h3>Shush Square — Recognition Phase</h3>
-        <p>Paid contribution to the site-recognition phase of a project led by the Faculty of Art &amp; Architecture.</p>
-        <ul>
-          <li>Precedent &amp; architectural-landmark analysis</li>
-          <li>Street cross-sections + creative-activities deck</li>
-        </ul>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/husseinabad.png" alt="Land Preparation — Hussein Abad, District 4" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">PAID · FACULTY SUPERVISED</span><span class="sheet-no">SHEET 05</span></div>
-        <h3>Land Preparation — Hussein Abad, District 4</h3>
-        <p>Full land-preparation report and site-allocation plan, delivered to Kharazmi University and Tehran Municipality.</p>
-        <ul>
-          <li>End-to-end report, written independently</li>
-          <li>Based on data from a supervising professor</li>
-        </ul>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/urban-game-design.jpg" alt="Urban Environmental Game Design" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">DESIGN · INTERACTION</span><span class="sheet-no">SHEET 06</span></div>
+      </div><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/urban-game-design.jpg" alt="Urban Environmental Game Design" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">DESIGN · INTERACTION</span></div>
         <h3>Urban Environmental Game Design</h3>
         <p>Two experimental games — <em>1336</em> and <em>Pedarsookhteh</em> — exploring how people perceive and interact with urban space.</p>
         <ul>
           <li>Environmental-perception mechanics</li>
           <li>Space-as-interaction prototyping</li>
         </ul>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/studio-workshop.png" alt="Studio 3 — Walkability Redesign" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">STUDIO 3 · WALKABILITY</span><span class="sheet-no">SHEET 07</span></div>
-        <h3>City Theater–Hafez Street Walkability Redesign</h3>
-        <p>Studio project reworking a central pedestrian corridor around walkability principles.</p>
-        <ul>
-          <li>Proposed parklets &amp; a dedicated bike route</li>
-          <li>Strengthened the public realm around the City Theater</li>
-        </ul>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/studio-4-nafarabad.png" alt="Studio 4 — Nafarabad Urban Fabric" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">STUDIO 4 · REGENERATION</span><span class="sheet-no">SHEET 08</span></div>
-        <h3>Nafarabad — Deteriorated Urban Fabric</h3>
-        <p>Studio project on regenerating a deteriorated neighborhood fabric.</p>
-        <ul>
-          <li>Explored place branding / urban branding as a regeneration strategy</li>
-        </ul>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/studio-5-resilience.png" alt="Studio 5 — Urban Resilience Planning" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">STUDIO 5 · RESILIENCE</span><span class="sheet-no">SHEET 09</span></div>
+      </div><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/studio-5-resilience.png" alt="Studio 5 — Urban Resilience Planning" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">STUDIO 5 · RESILIENCE</span></div>
         <h3>City-Scale Resilience Planning</h3>
         <p>Studio project on disaster-preparedness planning at the city scale.</p>
         <ul>
           <li>Focused on urban resilience and passive-defense approaches</li>
         </ul>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/haram-street.png" alt="Environmental Psychology Analysis — Haram Street" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">COURSE PROJECT · PSYCHOLOGY</span><span class="sheet-no">SHEET 10</span></div>
-        <h3>Environmental Psychology — Haram Street, Shahr-e Rey</h3>
-        <p>Group coursework project; co-led content and cartographic outputs within a 5-member team.</p>
-        <ul>
-          <li>Multi-layered analysis: physical, perceptual, social, generational</li>
-          <li>Field interviews + behavioral mapping</li>
-        </ul>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/history-of-rey.png" alt="History of Shahr-e Rey" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">ACADEMIC PRESENTATION</span><span class="sheet-no">SHEET 11</span></div>
+      </div><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/history-of-rey.png" alt="History of Shahr-e Rey" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">ACADEMIC PRESENTATION</span></div>
         <h3>History of Shahr-e Rey</h3>
         <p>In-depth presentation tracing the historical and spatial development of Shahr-e Rey.</p>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/world-cities-history.png" alt="History of World Cities" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">ACADEMIC PRESENTATION</span><span class="sheet-no">SHEET 12</span></div>
+      </div><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/world-cities-history.png" alt="History of World Cities" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">ACADEMIC PRESENTATION</span></div>
         <h3>History of World Cities</h3>
         <p>Comparative presentation on the historical evolution of major world cities.</p>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/walkability-pedestrian.png" alt="Walkability & Urban Pedestrian Passages" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">ACADEMIC PRESENTATION</span><span class="sheet-no">SHEET 13</span></div>
+      </div><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/walkability-pedestrian.png" alt="Walkability & Urban Pedestrian Passages" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">ACADEMIC PRESENTATION</span></div>
         <h3>Walkability &amp; Urban Pedestrian Passages</h3>
         <p>Presentations on pedestrian-oriented design and the role of walkable passages in urban life.</p>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/nature-based-solutions.png" alt="Nature-Based Solutions" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">ACADEMIC PRESENTATION</span><span class="sheet-no">SHEET 14</span></div>
+      </div><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/nature-based-solutions.png" alt="Nature-Based Solutions" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">ACADEMIC PRESENTATION</span></div>
         <h3>Nature-Based Solutions (NBS)</h3>
         <p>Presentation on nature-based approaches to urban environmental challenges.</p>
-      </div>
-
-      <div class="sheet">
-        <div class="sheet-img"><img src="images/imam-reza-mosque.png" alt="Architectural Style Analysis — Imam Reza Mosque" onerror="this.closest('.sheet-img').style.display='none'"></div>
-        <div class="sheet-top"><span class="sheet-tag">CONTEMPORARY ARCHITECTURE</span><span class="sheet-no">SHEET 15</span></div>
+      </div><div class="sheet">
+        <div class="sheet-img"><img loading="lazy" decoding="async" src="images/imam-reza-mosque.png" alt="Architectural Style Analysis — Imam Reza Mosque" onerror="this.closest('.sheet-img').style.display='none'"></div>
+        <div class="sheet-top"><span class="sheet-tag">CONTEMPORARY ARCHITECTURE</span></div>
         <h3>Architectural Style — Imam Reza Mosque</h3>
         <p>Stylistic and architectural analysis of the Imam Reza Mosque.</p>
-      </div>
-
-
-
-
-    </div>
-  </div>
-</section>
-
-<section class="section" id="notes">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-tag">04 / FIELD NOTES</span>
-      <h2 class="section-title">Research</h2>
-      <span class="section-sub mono">CO-AUTHORED · INDEPENDENT</span>
-    </div>
-    <div class="notes-3">
-      <div class="note">
-        <div class="tagrow">
-          <span class="pill">PSS-10</span>
-          <span class="pill">COHEN'S D</span>
-          <span class="pill">PRE/POST DESIGN</span>
-        </div>
-        <h3>Biophilic Design of Urban Pedestrian Streets for Reducing Citizens' Stress</h3>
-        <span class="role">Case study: Ostad Shahriar Pedestrian Street, Tehran — Researcher / Co-author</span>
-        <p>A pre-test/post-test study of biophilic pedestrian environments and perceived stress, measured with the Perceived Stress Scale and read through Attention Restoration Theory and Stress Reduction Theory.</p>
-      </div>
-      <div class="note">
-        <div class="tagrow">
-          <span class="pill">MIXED METHODS</span>
-          <span class="pill">THEMATIC ANALYSIS</span>
-        </div>
-        <h3>Evaluation of Urban Management Performance of Tehran Municipality</h3>
-        <span class="role">From citizens' perspective — Researcher / Co-author</span>
-        <p>Combined quantitative satisfaction scoring with inductive thematic analysis to surface governance issues in transportation, infrastructure, transparency, and resource prioritization — closing with policy-oriented recommendations.</p>
-      </div>
-      <div class="note">
-        <div class="tagrow">
-          <span class="pill">IN PROGRESS</span>
-          <span class="pill">NBS</span>
-          <span class="pill">BIOPHILIC DESIGN</span>
-        </div>
-        <h3>Environmental Regeneration of Haft-e-Tir Square</h3>
-        <span class="role">Independent research — nature-based solutions &amp; biophilic design</span>
-        <p>A self-directed study that pairs a theoretical framework with a field-survey protocol for Haft-e-Tir Square, Tehran. A first desk-based assessment from dated photographs and online map sources is done; the on-site field survey is the next step.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="demo" style="border-bottom:none;">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-tag">05 / RESEARCH TOOL</span>
-      <h2 class="section-title">Urban Planning Copilot</h2>
-      <span class="section-sub mono">DEMO → CASE STUDY → EVIDENCE</span>
-    </div>
-    <p class="copilot-intro">A research prototype for organising spatial assessment and expert review. The project began with place-name lookup and developed into a multi-scale network-access case study, with its evidence and limitations documented below.</p>
-    <div class="demo-panel">
-      <div class="demo-inner">
-        <div class="demo-top">
-          <h3>01 / Place → Coordinates</h3>
-          <span class="status-dot"><i></i>LIVE DEMO</span>
-        </div>
-        <p class="demo-desc">This browser widget demonstrates place-name lookup, candidate ranking and grouping of nearby OpenStreetMap results. It does not run the spatial assessment or reproduce the Shahr-e Rey case-study results. <a href="#urban-planning-copilot">Continue to the Shahr-e Rey case study ↓</a></p>
-        <form class="geo-form" id="geoForm">
-          <input type="text" id="geoInput" class="mono" placeholder="e.g. Valiasr Square, Tehran" autocomplete="off">
-          <button type="submit" id="geoBtn">Locate</button>
-        </form>
-        <div class="geo-results" id="geoResults">
-          <span class="geo-hint">→ results will appear here</span>
-        </div>
-        <p class="repo-note">Development stage: place lookup and candidate review. The browser demo queries Nominatim, matches names, ranks candidates and groups nearby OSM results. The research assessment uses separate spatial and network outputs; it is not executed by this widget.</p>
-      </div>
-    </div>
-
-      <article class="sheet copilot-sheet" id="urban-planning-copilot" aria-labelledby="copilot-title">
-        <div class="sheet-top"><span class="sheet-tag">RESEARCH PROTOTYPE · GIS / NETWORK</span><span class="sheet-no">02 / CASE STUDY</span></div>
-        <h3 id="copilot-title">Shahr-e Rey — pedestrian access screening</h3>
-        <div class="copilot-case-layout">
-          <div><div class="sheet-img"><img src="assets/urban-planning-copilot/findings-preview.png" alt="Case-study tables: 59 of 59, 88 of 88 and 164 of 177 mapped destinations connect in the model at 300, 500 and 800 metres" loading="lazy" width="1200" height="675"></div></div>
-          <div>
-        <p><strong>Spatial Urban Assessment &amp; Decision-Support System</strong><br>Pedestrian access screening around Shahr-e Rey Square, Tehran.</p>
-        <p>Service counts alone cannot explain access. This case compares mapped destinations, modelled network connections and route distances across geometric buffers of 300, 500 and 800 metres, using existing OpenStreetMap-based outputs.</p>
-        <ul>
-          <li>500 m: 88/88 mapped destinations connect; mean network distance is 392 m.</li>
-          <li>800 m: 164/177 connect (92.7%); the cause of 13 non-connections is unknown.</li>
-          <li>Aggregate sidewalk-tag information is 1.1% known and 98.9% unknown by reported length.</li>
-        </ul>
-        <p class="evidence-note"><strong>Research limits:</strong> service completeness and physical route quality remain unknown. Field validation has not been performed; operational municipal readiness is not established. Unknown tags do not mean absent sidewalks.</p>
-          </div>
-        </div>
-        <details>
-          <summary>Method, demonstrated capabilities &amp; evidence limits</summary>
-          <p>Spatial and network analysis, scale comparison, denominator checks, provenance review and careful urban interpretation make the results reviewable by planners and GIS teams.</p>
-          <p>Connection ratios use all mapped destinations within each scale. Distance summaries use connected destinations only. A geometric radius is not a network-distance limit; network distance does not establish travel time or safety.</p>
-          <p>Legacy score 100 does not prove sidewalk quality. Empty diagnosis or recommendations do not establish absence of problems. Confidence values of 0.87 and 0.0 differ in the recorded artifact; the cause and resolution remain unproven. Historical ACCESSIBILITY golden equivalence and the scientific runtime version are not established.</p>
-          <p><strong>Next research check:</strong> review the origin and route to the taxi terminal, with reported direct/network distances of 61/433 m. Proposed outputs: photos, an annotated map and a model–observation comparison. This is not a prerequisite for presenting the current case.</p>
-          <p class="evidence-note">Existing outputs; recorded data capture: 2 October 2026 (cached). Documentation: 6 October 2026. No new analytical run. The preview is a presentation table, not a map.</p>
-        </details>
-        <div class="project-links" aria-label="Copilot case-study resources">
-          <a href="assets/urban-planning-copilot/STEP7F_SHAHRE_REY_PORTFOLIO.pdf" target="_blank" rel="noopener">Slides · PDF ↗</a>
-          <a href="assets/urban-planning-copilot/STEP7F_SHAHRE_REY_PORTFOLIO.pptx" download>PowerPoint ↓</a>
-          <a href="assets/urban-planning-copilot/STEP7D_SHAHRE_REY_CASE_STUDY.md" download>Case study · فارسی ↓</a>
-        </div>
-      </article>
-  </div>
-</section>
-
-<footer id="contact">
+      </div></div></div></section><footer id="contact">
   <div class="wrap">
     <div class="titleblock">
       <div class="tb-head">
         <div>
           <h2>Let's talk about a project.</h2>
-          <p>Open to research assistance, GIS analysis, and junior planning roles.</p>
+          <p>Open to professional planning, GIS and research collaborations in Iran and internationally. CV and resume available on request.</p>
         </div>
         <a href="mailto:yasinsharifi232@gmail.com" class="btn btn-solid">yasinsharifi232@gmail.com</a>
       </div>
@@ -785,7 +730,7 @@
         </div>
         <div class="tb-cell">
           <div class="tb-label">LINKEDIN</div>
-          <div class="tb-value"><a href="https://www.linkedin.com/in/yasin-sharifi-b79175185" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+          <div class="tb-value"><a href="https://www.linkedin.com/in/yasin-sharifi-planner-designer" target="_blank" rel="noopener">LinkedIn ↗</a></div>
         </div>
         <div class="tb-cell">
           <div class="tb-label">STATUS</div>
@@ -793,12 +738,10 @@
         </div>
       </div>
     </div>
-    <div class="foot-strip">DRAFTED WITH CLAUDE · REV. 2026 · SCALE N.T.S.</div>
+    <div class="foot-strip">YASIN SHARIFI · PORTFOLIO</div>
   </div>
-</footer>
-
-<div class="lightbox" id="lightbox">
-  <div class="lightbox-close" id="lightboxClose">✕ CLOSE</div>
+</footer><div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project image" aria-hidden="true">
+  <button type="button" class="lightbox-close" id="lightboxClose">✕ CLOSE</button>
   <img id="lightboxImg" src="" alt="">
   <div class="lightbox-caption" id="lightboxCaption"></div>
 </div>
@@ -910,8 +853,9 @@
     try{
       const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&namedetails=1&limit=10&q=' + encodeURIComponent(q);
       const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) throw new Error('Lookup failed');
       const data = await res.json();
-      if(!data || data.length === 0){
+      if(!Array.isArray(data) || data.length === 0){
         results.innerHTML = '<span class="geo-hint">→ location not found. try a broader search.</span>';
       } else {
         const scored = data.map(r => [calculateCandidateScore(q, r), r]);
@@ -931,9 +875,11 @@
             ? matches[0].type.replace(/_/g, ' ')
             : 'fuzzy match';
           const relatedNote = g.members.length > 1 ? ` · ${g.members.length} related OSM objects merged` : '';
-          row.innerHTML =
-            '<span class="name">' + place.display_name + '</span>' +
-            '<span class="coords">' + lat + ', ' + lon + ' · score ' + score.toFixed(1) + ' · ' + matchNote + relatedNote + '</span>';
+          const name = document.createElement('span');
+          name.className = 'name'; name.textContent = place.display_name || 'Unnamed place';
+          const coords = document.createElement('span');
+          coords.className = 'coords'; coords.textContent = lat + ', ' + lon + ' · score ' + score.toFixed(1) + ' · ' + matchNote + relatedNote;
+          row.append(name, coords);
           results.appendChild(row);
         });
       }
@@ -951,17 +897,28 @@
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
 
+  let lastImageTrigger;
   function openLightbox(src, caption){
+    lastImageTrigger=document.activeElement;
     lightboxImg.src = src;
     lightboxCaption.textContent = caption || '';
     lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden','false');
+    lightboxClose.focus();
+    lightboxImg.alt=caption||'';
   }
   function closeLightbox(){
     lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden','true');
+    if(lastImageTrigger) lastImageTrigger.focus();
     lightboxImg.src = '';
   }
 
   document.querySelectorAll('.sheet-img img').forEach(img => {
+    img.parentElement.setAttribute('role','button');
+    img.parentElement.setAttribute('tabindex','0');
+    img.parentElement.setAttribute('aria-label','View '+img.alt);
+    img.parentElement.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(img.src,img.alt);}});
     img.parentElement.addEventListener('click', () => {
       if (img.getAttribute('src')) openLightbox(img.src, img.alt);
     });
@@ -973,3 +930,4 @@
 
 </body>
 </html>
+
