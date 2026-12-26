@@ -119,3 +119,12 @@ html:lang(fa) .lightbox-caption,html:lang(fa) .lightbox-close{font-family:var(--
 /* Keep the education and engagement row balanced instead of leaving empty grid tracks. */
 .legend-grid .legend-cell:last-child{grid-column:1/-1}
 .legend-grid .legend-cell:last-child ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:5px 16px}
+
+/* Always visible archived research card and compact footer. */
+#urban-planning-copilot{margin-top:22px;border-top:3px solid var(--pine);transform:none}
+.portfolio-footer{padding:24px 0 16px}
+.portfolio-footer .foot-strip{padding:0;text-align:center;border:0}
+.avatar-identity .avatar-availability{font-size:13px;border-top:1px solid var(--line);padding-top:7px}
+.legend-grid .legend-cell:last-child ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.legend-grid .legend-cell:last-child li:last-child{grid-column:1/-1}
+@media(max-width:650px){.legend-grid .legend-cell:last-child ul{grid-template-columns:1fr}}
