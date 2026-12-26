@@ -116,3 +116,6 @@ html:lang(fa) .sheet-img::after{content:"نمایش تصویر کامل";font-fa
 html:lang(fa) .lightbox-caption,html:lang(fa) .lightbox-close{font-family:var(--portfolio-fa);font-size:16px}
 @media(max-width:560px){.access-controls button{flex:1;min-width:70px;padding-inline:8px}.access-output{padding:12px}.access-metrics{gap:9px}.access-metrics span{font-size:13px}.access-metrics strong{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.access-meter span{transition:none}}
+/* Keep the education and engagement row balanced instead of leaving empty grid tracks. */
+.legend-grid .legend-cell:last-child{grid-column:1/-1}
+.legend-grid .legend-cell:last-child ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:5px 16px}
