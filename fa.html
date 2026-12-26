@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یاسین شریفی — برنامه‌ریزی شهری و تحلیل فضایی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EFE3;
+    --paper-2:#ECE6D5;
+    --ink:#1D2B2E;
+    --ink-soft:#4B5A57;
+    --pine:#33604F;
+    --pine-deep:#234238;
+    --ochre:#8A5A2B;
+    --survey:#C9A227;
+    --line:#C9C1AA;
+    --card:#FBF9F2;
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--survey); color:var(--ink);}
+
+  .contour-bg{
+    position:fixed; inset:0; z-index:-1; opacity:.35; pointer-events:none;
+  }
+
+  a{color:inherit;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,239,227,.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:18px;
+    letter-spacing:.02em;
+  }
+  .brand span{color:var(--pine);}
+  .navlinks{display:flex; gap:28px; font-size:13px;}
+  .navlinks a{
+    text-decoration:none; color:var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.03em;
+    position:relative; padding-bottom:3px;
+    transition:color .2s;
+  }
+  .navlinks a:hover{color:var(--pine-deep);}
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--pine); transition:width .25s;
+  }
+  .navlinks a:hover::after{width:100%;}
+  @media (max-width:720px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:120px 0 90px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative; z-index:2;}
+  .coord-stamp{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    color:var(--pine-deep); border:1px solid var(--pine); border-radius:20px;
+    padding:5px 14px; margin-bottom:28px; letter-spacing:.04em;
+  }
+  .coord-stamp .dot{width:6px; height:6px; border-radius:50%; background:var(--survey);}
+  h1.name{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(44px, 8vw, 84px);
+    line-height:.98;
+    letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  h1.name em{
+    font-style:normal; color:var(--pine);
+  }
+  .role-line{
+    margin-top:22px; font-family:'IBM Plex Mono', monospace;
+    font-size:15px; color:var(--ink-soft); letter-spacing:.02em;
+    max-width:640px;
+  }
+  .hero-desc{
+    margin-top:26px; font-size:17px; max-width:560px; color:var(--ink-soft);
+  }
+  .hero-cta{
+    margin-top:38px; display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    padding:12px 20px; border-radius:2px; text-decoration:none;
+    letter-spacing:.03em; transition:transform .18s, box-shadow .18s;
+    border:1px solid var(--ink);
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-solid{background:var(--pine-deep); border-color:var(--pine-deep); color:#F7F4EA;}
+  .btn-solid:hover{box-shadow:4px 4px 0 var(--survey);}
+  .btn-outline{background:transparent; color:var(--ink);}
+  .btn-outline:hover{box-shadow:4px 4px 0 var(--ink);}
+
+  .compass{
+    position:absolute; top:60px; right:32px; width:96px; height:96px;
+    opacity:.9; animation:sway 7s ease-in-out infinite;
+  }
+  @keyframes sway{
+    0%,100%{transform:rotate(-3deg);}
+    50%{transform:rotate(3deg);}
+  }
+  @media (max-width:720px){ .compass{display:none;} }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:84px 0; border-bottom:1px solid var(--line);}
+  .section-head{
+    display:flex; align-items:baseline; gap:16px; margin-bottom:44px;
+    flex-wrap:wrap;
+  }
+  .section-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    color:var(--ochre); border:1px solid var(--ochre); padding:3px 10px;
+    letter-spacing:.06em; border-radius:20px; white-space:nowrap;
+  }
+  .section-title{
+    font-family:'Space Grotesk', sans-serif; font-weight:600;
+    font-size:clamp(26px,4vw,36px);
+  }
+  .section-sub{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-soft);
+    margin-left:auto;
+  }
+
+  /* ---------- LEGEND / SKILLS ---------- */
+  .legend-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:1px; background:var(--line); border:1px solid var(--line);
+  }
+  .legend-cell{
+    background:var(--card); padding:26px 24px;
+  }
+  .legend-cell h4{
+    font-family:'Space Grotesk', sans-serif; font-size:15px; margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .swatch{width:16px; height:16px; flex:none; border-radius:2px;}
+  .sw-1{background:var(--pine);}
+  .sw-2{background:var(--ochre);}
+  .sw-3{background:var(--survey);}
+  .sw-4{background:var(--ink);}
+  .legend-cell ul{list-style:none; font-size:13.5px; color:var(--ink-soft);}
+  .legend-cell li{
+    padding:5px 0; border-top:1px dashed var(--line);
+  }
+  .legend-cell li:first-child{border-top:none;}
+
+  /* ---------- PROJECTS ---------- */
+  .sheet-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:22px;
+  }
+  .sheet{
+    background:var(--card); border:1px solid var(--line);
+    padding:26px; position:relative; transition:transform .2s, box-shadow .2s;
+  }
+  .sheet:hover{transform:translateY(-4px); box-shadow:6px 6px 0 var(--line);}
+  .sheet-img{
+    width:calc(100% + 52px); margin:-26px -26px 18px; aspect-ratio:1/1; overflow:hidden;
+    background:var(--ink); border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; cursor:zoom-in;
+    position:relative;
+  }
+  .sheet-img img{width:100%; height:100%; object-fit:contain; display:block; filter:saturate(.92);}
+  .sheet-img::after{
+    content:"⤢ view full size"; position:absolute; bottom:8px; right:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:10px; color:#E4E1D2;
+    background:rgba(0,0,0,.45); padding:3px 8px; border-radius:20px; letter-spacing:.02em;
+    opacity:0; transition:opacity .2s;
+  }
+  .sheet-img:hover::after{opacity:1;}
+
+  .lightbox{
+    display:none; position:fixed; inset:0; z-index:100;
+    background:rgba(20,24,22,.94); backdrop-filter:blur(3px);
+    align-items:center; justify-content:center; padding:40px; cursor:zoom-out;
+  }
+  .lightbox.active{display:flex;}
+  .lightbox img{
+    max-width:90vw; max-height:86vh; object-fit:contain; border:1px solid #3B6E5E;
+    box-shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+  .lightbox-caption{
+    position:absolute; bottom:28px; left:0; right:0; text-align:center;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:#E4E1D2; letter-spacing:.02em;
+  }
+  .lightbox-close{
+    position:absolute; top:24px; right:32px; font-family:'IBM Plex Mono', monospace;
+    font-size:13px; color:#F1EEE1; background:rgba(255,255,255,.08); border:1px solid #4B7061;
+    padding:8px 16px; border-radius:2px; cursor:pointer; letter-spacing:.03em;
+  }
+  .lightbox-close:hover{background:rgba(255,255,255,.16);}
+  .sheet-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:14px;}
+  .sheet-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.06em;
+    color:var(--pine-deep); background:rgba(51,96,79,.1); padding:3px 8px; border-radius:20px;
+    white-space:nowrap;
+  }
+  .sheet-no{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft);}
+  .sheet h3{
+    font-family:'Space Grotesk', sans-serif; font-size:19px; margin-bottom:10px; line-height:1.25;
+  }
+  .sheet p{font-size:13.8px; color:var(--ink-soft); margin-bottom:14px;}
+  .sheet ul{list-style:none; font-size:13px; color:var(--ink);}
+  .sheet li{padding-left:16px; position:relative; margin-bottom:6px;}
+  .sheet li::before{
+    content:"—"; position:absolute; left:0; color:var(--ochre);
+  }
+
+  /* ---------- FIELD NOTES ---------- */
+  .notes{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media (max-width:760px){ .notes{grid-template-columns:1fr;} }
+  .note{
+    background:var(--card); border-left:3px solid var(--pine);
+    padding:28px 26px; border:1px solid var(--line); border-left-width:3px; border-left-color:var(--pine);
+  }
+  .note .tagrow{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .pill{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.03em;
+    border:1px solid var(--line); padding:3px 9px; border-radius:20px; color:var(--ink-soft);
+  }
+  .note h3{font-family:'Space Grotesk', sans-serif; font-size:18px; margin-bottom:6px;}
+  .note .role{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ochre); margin-bottom:12px; display:block;}
+  .note p{font-size:13.8px; color:var(--ink-soft);}
+  .note ul{list-style:none; font-size:13px; color:var(--ink); margin-top:10px;}
+  .note li{padding-left:16px; position:relative; margin-bottom:6px;}
+  .note li::before{content:"—"; position:absolute; left:0; color:var(--ochre);}
+  .notes-3{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px;}
+
+  /* ---------- LIVE DEMO (Urban Planning Copilot) ---------- */
+  .demo-panel{
+    background:var(--pine-deep); color:#F1EEE1; padding:40px; border-radius:2px;
+    position:relative; overflow:hidden;
+  }
+  .demo-panel::before{
+    content:""; position:absolute; inset:0; opacity:.06;
+    background-image:radial-gradient(circle, #fff 1px, transparent 1px);
+    background-size:18px 18px;
+  }
+  .demo-inner{position:relative; z-index:2;}
+  .demo-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:10px;}
+  .demo-top h3{font-family:'Space Grotesk', sans-serif; font-size:22px;}
+  .status-dot{
+    display:inline-flex; align-items:center; gap:7px; font-family:'IBM Plex Mono', monospace; font-size:11.5px;
+    color:#C9E3D6;
+  }
+  .status-dot i{width:7px; height:7px; border-radius:50%; background:#7BD4A5; display:inline-block; animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.3;}}
+  .demo-desc{font-size:13.8px; color:#CFCBBB; max-width:560px; margin-bottom:24px;}
+  .geo-form{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;}
+  .geo-form input{
+    flex:1; min-width:220px; padding:13px 16px; border:1px solid #4B7061; background:#1B382E;
+    color:#F1EEE1; font-family:'IBM Plex Mono', monospace; font-size:13px; border-radius:2px; outline:none;
+  }
+  .geo-form input::placeholder{color:#83A296;}
+  .geo-form input:focus{border-color:var(--survey);}
+  .geo-form button{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.03em;
+    background:var(--survey); border:1px solid var(--survey); color:#1D2B2E; padding:13px 20px;
+    border-radius:2px; cursor:pointer; transition:transform .15s;
+  }
+  .geo-form button:hover{transform:translateY(-2px);}
+  .geo-form button:disabled{opacity:.5; cursor:progress;}
+  .geo-results{display:flex; flex-direction:column; gap:8px; min-height:24px;}
+  .geo-result{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; background:#1B382E;
+    border:1px solid #375B4C; padding:12px 14px; border-radius:2px; display:flex;
+    justify-content:space-between; gap:14px; flex-wrap:wrap; color:#E4E1D2;
+  }
+  .geo-result .name{color:#F1EEE1;}
+  .geo-result .coords{color:#7BD4A5; white-space:nowrap;}
+  .geo-hint{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#83A296;}
+  .repo-note{margin-top:22px; font-size:12.5px; color:#A9C3B8; font-family:'IBM Plex Mono', monospace;}
+
+  /* ---------- CONTACT / TITLE BLOCK ---------- */
+  footer{padding:70px 0 0;}
+  .titleblock{
+    border:1px solid var(--ink); background:var(--card);
+  }
+  .tb-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:26px 32px; border-bottom:1px solid var(--line); flex-wrap:wrap; gap:14px;
+  }
+  .tb-head h2{font-family:'Space Grotesk', sans-serif; font-size:28px;}
+  .tb-head p{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-soft); margin-top:6px;}
+  .tb-grid{
+    display:grid; grid-template-columns:repeat(4,1fr);
+  }
+  @media (max-width:760px){ .tb-grid{grid-template-columns:repeat(2,1fr);} }
+  .tb-cell{
+    padding:20px 24px; border-top:1px solid var(--line); border-left:1px solid var(--line);
+  }
+  .tb-cell:nth-child(1){border-left:none;}
+  @media (max-width:760px){ .tb-cell:nth-child(3){border-left:none;} }
+  .tb-label{font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--ink-soft); letter-spacing:.06em; margin-bottom:8px;}
+  .tb-value{font-family:'Space Grotesk', sans-serif; font-size:14px;}
+  .tb-value a{text-decoration:none; border-bottom:1px solid var(--pine);}
+  .foot-strip{
+    text-align:center; padding:26px 0 40px; font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--ink-soft); letter-spacing:.03em;
+  }
+
+  /* Copilot case study: scoped additions using the existing sheet design. */
+  #urban-planning-copilot{scroll-margin-top:84px;}
+  #demo{scroll-margin-top:84px;}
+  .copilot-intro{max-width:760px; color:var(--ink-soft); margin-bottom:26px; font-size:15px;}
+  .copilot-sheet{margin-top:28px;}
+  .copilot-case-layout{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:26px; align-items:start;}
+  .copilot-sheet .sheet-img{width:100%; margin:0; aspect-ratio:16/9; background:var(--paper-2);}
+  @media(max-width:760px){.copilot-case-layout{grid-template-columns:1fr;} #demo .demo-panel{padding:26px;} }
+  .copilot-sheet .sheet-top{flex-wrap:wrap;}
+  .copilot-sheet .sheet-tag{white-space:normal;}
+  .copilot-sheet details{border-top:1px dashed var(--line); padding-top:14px; margin-top:18px;}
+  .copilot-sheet summary{cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--pine-deep); margin-bottom:12px;}
+  .copilot-sheet summary:focus-visible,.copilot-sheet a:focus-visible{outline:2px solid var(--pine); outline-offset:4px;}
+  .copilot-sheet .project-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;}
+  .copilot-sheet .project-links a{font-family:'IBM Plex Mono',monospace; font-size:12px; text-underline-offset:4px;}
+  .copilot-sheet .evidence-note{font-size:12px; margin-top:14px;}
+</style>
+<meta name="description" content="یاسین شریفی، شهرسازی، تحلیل GIS و پژوهش دسترسی پیاده"><link rel="alternate" hreflang="en" href="index.html"><style>
+html{scroll-padding-top:95px}
+nav .wrap{gap:16px; height:auto; min-height:64px; padding-top:12px; padding-bottom:12px}
+.navlinks{display:flex; gap:18px; flex-wrap:wrap; justify-content:flex-end}
+.navlinks a{white-space:nowrap; padding:4px 0}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--pine);outline-offset:4px}
+.sheet-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.notes-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.sheet-top{flex-wrap:wrap;gap:8px}.sheet-tag{white-space:normal}.sheet-img{height:auto;aspect-ratio:16/10}
+.sheet-img img{object-fit:contain}
+.project-links{display:flex;flex-wrap:wrap;gap:12px}.project-links a{color:var(--pine-deep);text-underline-offset:3px}
+.evidence-note{color:var(--ink-soft);font-size:13px;margin-top:12px}
+.hero .name{max-width:850px}.archive-intro{margin:0 0 24px;color:var(--ink-soft)}
+.lookup{margin-top:24px;padding-top:12px;border-top:1px dashed var(--line)}
+.lookup summary{cursor:pointer;color:var(--pine-deep);font-weight:600;padding:10px 0}
+.lightbox-close{background:transparent;border:0;color:white;cursor:pointer}
+@media(max-width:720px){html{scroll-padding-top:132px}nav .wrap{display:block}.navlinks{gap:10px 14px;justify-content:flex-start;margin-top:8px;font-size:11px}.wrap{padding-left:20px;padding-right:20px}.hero{padding-top:55px;padding-bottom:58px}.hero-cta{margin-top:22px}.section-head{gap:8px}.geo-form{flex-wrap:wrap}.geo-form input{min-width:0;width:100%}.tb-head{flex-wrap:wrap}.tb-head a{max-width:100%;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style><style>
+body:lang(fa),:lang(fa) .mono,:lang(fa) .brand,:lang(fa) .navlinks,:lang(fa) .section-tag,:lang(fa) .section-title,:lang(fa) .role-line,:lang(fa) .name,:lang(fa) .sheet-tag,:lang(fa) .btn,:lang(fa) .note h3,:lang(fa) .sheet h3,:lang(fa) .pill{font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif;letter-spacing:0}
+body:lang(fa){line-height:1.9} :lang(fa) .name{line-height:1.32;font-size:clamp(34px,6vw,67px)}
+:lang(fa) .note{border-left:0;border-right:3px solid var(--pine)} :lang(fa) .sheet li,:lang(fa) .note li{padding-left:0;padding-right:18px} :lang(fa) .sheet li::before,:lang(fa) .note li::before{left:auto;right:0}
+:lang(fa) .compass{top:50px;left:8%;right:auto} :lang(fa) .hero-desc{max-width:700px}
+:lang(fa) .section-head{align-items:center} :lang(fa) .section-title{font-size:clamp(25px,4vw,36px)} :lang(fa) .coord-stamp{direction:ltr;display:inline-flex}
+</style></head>
+<body>
+
+<svg class="contour-bg" viewBox="0 0 1200 1400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
+  <g fill="none" stroke="#33604F" stroke-width="1">
+    <path d="M-50 120 C 200 60, 400 220, 650 140 S 1100 60, 1300 160" opacity=".5"/>
+    <path d="M-50 200 C 220 140, 420 300, 660 220 S 1080 140, 1300 240" opacity=".4"/>
+    <path d="M-50 280 C 240 220, 440 380, 670 300 S 1060 220, 1300 320" opacity=".3"/>
+    <path d="M-50 900 C 220 840, 460 1020, 700 940 S 1080 840, 1300 960" opacity=".35"/>
+    <path d="M-50 980 C 240 920, 480 1100, 720 1020 S 1060 920, 1300 1040" opacity=".28"/>
+    <path d="M-50 1060 C 260 1000, 500 1180, 740 1100 S 1040 1000, 1300 1120" opacity=".2"/>
+  </g>
+</svg>
+
+<nav aria-label="ناوبری"><div class="wrap"><div class="brand">یاسین <span>شریفی</span></div><div class="navlinks"><a href="#projects">پروژه‌های منتخب</a><a href="#research">پژوهش</a><a href="#copilot">کوپایلوت</a><a href="#skills">مهارت‌ها</a><a href="#contact">ارتباط</a><a href="index.html" lang="en">English</a></div></div></nav><section class="hero"><div class="wrap"><div class="coord-stamp"><span class="dot"></span>TEHRAN, IRAN</div><h1 class="name">شهرسازی<br><em>بر پایه شواهد</em></h1><p class="role-line">پیاده‌مداری · تحرک پایدار · GIS و تحلیل فضایی</p><p class="hero-desc">یاسین شریفی (محمد یاسین شریفی)، دانشجوی کارشناسی ارشد برنامه‌ریزی شهری دانشگاه تهران. فعالیت من ترکیبی از تحلیل فضایی پروژه‌های شهرداری، برنامه‌ریزی و پژوهش شهری و توسعه ابزارهای پژوهشی تصمیم‌یار با کمک هوش مصنوعی است.</p><div class="hero-cta"><a class="btn btn-solid" href="#projects">مشاهده پروژه‌ها</a><a class="btn btn-outline" href="#copilot">مطالعه شهرری</a><a class="btn btn-outline" href="#contact">ارتباط</a></div></div></section><section class="section" id="copilot"><div class="wrap"><div class="section-head"><span class="section-tag">ابزار پژوهشی</span><h2 class="section-title">Urban Planning Copilot</h2><span class="section-sub mono">نمونه اولیه پژوهشی</span></div><article class="sheet copilot-sheet"><h3>شهرری — غربالگری دسترسی پیاده</h3><div class="copilot-case-layout"><div class="sheet-img"><img src="assets/urban-planning-copilot/findings-preview.png" alt="جدول نتایج مدل دسترسی پیاده شهرری" loading="lazy"></div><div><p>گردش‌کار مستقل پایتون و OpenStreetMap با کمک هوش مصنوعی، برای مقایسه اتصال شبکه، فاصله هندسی و فاصله مسیر در چند مقیاس.</p><ul><li>۵۰۰ متر: ۸۸ مقصد از ۸۸ مقصد نقشه‌شده در مدل متصل است.</li><li>۸۰۰ متر: ۱۶۴ مقصد از ۱۷۷ مقصد نقشه‌شده متصل است؛ علت عدم اتصال باقی مقصدها نامعلوم است.</li></ul><p class="evidence-note"><strong>محدودیت:</strong> اعتبارسنجی میدانی نشده؛ کیفیت واقعی مسیر، کامل‌بودن داده و آمادگی عملیاتی تأیید نشده است.</p><div class="project-links"><a href="index.html#urban-planning-copilot">روش، شواهد و محدودیت‌های کامل (انگلیسی)</a><a href="assets/urban-planning-copilot/STEP7D_SHAHRE_REY_CASE_STUDY.md" download>مطالعه موردی فارسی</a><a href="assets/urban-planning-copilot/STEP7F_SHAHRE_REY_PORTFOLIO.pdf">اسلایدهای PDF</a></div></div></div></article></div></section><section class="section" id="projects"><div class="wrap"><div class="section-head"><span class="section-tag">تجربه حرفه‌ای</span><h2 class="section-title">پروژه‌های منتخب</h2><span class="section-sub mono"></span></div><div class="sheet-grid"><article class="sheet"><div class="sheet-top"><span class="sheet-tag">همکاری مزدی · شهرداری تهران</span></div><h3>تحلیل دسترسی مترو، BRT و تره‌بار (۱۴۰۴)</h3><p>تحلیل پوشش شعاع کارکردی ۶۰۰ و ۸۰۰ متر نسبت به قطعات مسکونی و تحویل داده اکسل و گزارش PDF؛ انتشار فایل‌های کارفرما منوط به مجوز.</p></article><article class="sheet"><div class="sheet-top"><span class="sheet-tag">همکاری مزدی · دانشگاه خوارزمی</span></div><h3>آماده‌سازی زمین حسین‌آباد، منطقه ۴ (شروع اواخر ۱۴۰۳، حدودی)</h3><p>تهیه مستقل گزارش کامل و طرح تخصیص کاربری از داده‌های پایه استاد؛ تحویل به دانشگاه و سپس شهرداری. مستندات پروژه تا کسب مجوز عمومی نمی‌شود.</p></article><article class="sheet"><div class="sheet-top"><span class="sheet-tag">همکاری مزدی · فاز شناخت</span></div><h3>فضای زیرزمینی میدان شوش (شروع آبان ۱۴۰۴)</h3><p>تحلیل نمونه‌های تجاری و معماری، مقاطع خیابان و پیشنهاد فعالیت؛ مستندات پروژه تا کسب مجوز عمومی نمی‌شود.</p></article><article class="sheet"><div class="sheet-img"><img src="images/studio-workshop.png" alt="پیاده‌مداری تئاتر شهر و حافظ" loading="lazy" decoding="async"></div><div class="sheet-top"><span class="sheet-tag">کارگاه دانشگاهی</span></div><h3>پیاده‌مداری تئاتر شهر و حافظ</h3><p>پیشنهاد پارکلت و مسیر دوچرخه برای بهبود محیط پیاده.</p></article><article class="sheet"><div class="sheet-img"><img src="images/haram-street.png" alt="روان‌شناسی محیطی خیابان حرم" loading="lazy" decoding="async"></div><div class="sheet-top"><span class="sheet-tag">کار گروهی دانشگاهی</span></div><h3>روان‌شناسی محیطی خیابان حرم</h3><p>هدایت مشترک محتوا و نقشه‌ها در تیم پنج‌نفره؛ مصاحبه میدانی و نقشه‌برداری رفتاری.</p></article><article class="sheet"><div class="sheet-img"><img src="images/studio-4-nafarabad.png" alt="بازآفرینی نفرآباد" loading="lazy" decoding="async"></div><div class="sheet-top"><span class="sheet-tag">کارگاه دانشگاهی</span></div><h3>بازآفرینی نفرآباد</h3><p>رویکرد برندسازی مکان برای احیای بافت شهری.</p></article></div><p class="archive-intro" style="margin-top:20px"><a href="index.html#archive">آرشیو کامل سایر پروژه‌های دانشگاهی (انگلیسی)</a></p></div></section><section class="section" id="research"><div class="wrap"><div class="section-head"><span class="section-tag">پژوهش</span><h2 class="section-title">پژوهش‌های شهری</h2><span class="section-sub mono">مشترک و مستقل</span></div><div class="sheet-grid"><article class="sheet"><div class="sheet-top"><span class="sheet-tag">نسخه همایشی تأیید شده؛ انتشار تأیید نشده</span></div><h3>محیط پیاده بایوفیلیک و استرس شهروندان</h3><p>خیابان استاد شهریار تهران؛ چارچوب پیش‌آزمون/پس‌آزمون، PSS-10، اندازه اثر کوهن و نظریه‌های بازیابی توجه و کاهش استرس.</p></article><article class="sheet"><div class="sheet-top"><span class="sheet-tag">دست‌نوشته منتشرنشده</span></div><h3>ارزیابی عملکرد مدیریت شهری</h3><p>تحلیل کمی رضایت و تحلیل مضمون استقرایی درباره مسائل مدیریت شهری و در پایان پیشنهادهای سیاستی.</p></article><article class="sheet"><div class="sheet-top"><span class="sheet-tag">در حال انجام</span></div><h3>بازآفرینی محیطی میدان هفت‌تیر</h3><p>چارچوب راهکارهای طبیعت‌محور و پروتکل برداشت میدانی؛ بررسی اولیه اسنادی انجام شده، برداشت میدانی در برنامه است.</p></article></div></div></section><section class="section" id="skills"><div class="wrap"><div class="section-head"><span class="section-tag">توانمندی‌ها</span><h2 class="section-title">روش‌ها و ابزارها</h2><span class="section-sub mono"></span></div><div class="legend-grid"><div class="legend-cell"><h4>تحلیل فضایی</h4><ul><li>ArcGIS Pro؛ تحلیل دسترسی و پوشش خدمات</li><li>نقشه‌های موضوعی و ارائه داده فضایی</li><li>پایتون مقدماتی؛ گردش‌کار OSM با کمک هوش مصنوعی</li></ul></div><div class="legend-cell"><h4>شهرسازی و پژوهش</h4><ul><li>پیاده‌مداری، تحرک پایدار و بازآفرینی</li><li>مصاحبه، پیمایش، تحلیل مضمون و روش آمیخته</li><li>اتوکد در حد ترسیم شهرسازی</li><li>CityEngine در تحلیل دید و منظر</li></ul></div><div class="legend-cell"><h4>تحصیلات و مشارکت</h4><ul><li>کارشناسی ارشد برنامه‌ریزی شهری، دانشگاه تهران</li><li>کارشناسی برنامه‌ریزی شهری، دانشگاه خوارزمی</li><li>گواهی TTC زبان انگلیسی، مؤسسه آفاق، ۱۴۰۱</li><li>بنیان‌گذاری تورهای پیاده شارکوپولو (۱۴۰۲–۱۴۰۳)</li></ul></div></div></div></section><footer id="contact"><div class="wrap"><div class="titleblock"><div class="tb-head"><div><h2>برای همکاری در ارتباط باشیم.</h2><p>فرصت‌های حرفه‌ای و پژوهشی شهرسازی، GIS و تحلیل فضایی در ایران و بین‌المللی. رزومه و CV در صورت درخواست.</p></div><a class="btn btn-solid" dir="ltr" href="mailto:yasinsharifi232@gmail.com">yasinsharifi232@gmail.com</a></div><div class="tb-grid"><div class="tb-cell"><div class="tb-label">نام</div><div class="tb-value">یاسین شریفی</div></div><div class="tb-cell"><div class="tb-label">مکان</div><div class="tb-value">تهران، ایران</div></div><div class="tb-cell"><div class="tb-label">لینکدین</div><div class="tb-value"><a href="https://www.linkedin.com/in/yasin-sharifi-planner-designer" target="_blank" rel="noopener">LinkedIn</a></div></div></div></div></div></footer></body></html>
