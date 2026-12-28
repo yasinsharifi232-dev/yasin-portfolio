@@ -171,3 +171,56 @@ html:lang(fa) .back-to-top{font-family:var(--portfolio-fa);font-size:17px}
 #projects .project-preview img{object-fit:contain;filter:none}
 #projects .project-image-caption{font-size:13px;font-weight:600;line-height:1.55;color:var(--ink-soft);margin:0 0 16px}
 html:lang(fa) #projects .project-image-caption{font-size:14px;line-height:1.75}
+
+/* Mobile-first reading: visual evidence, short summaries and optional details. */
+.sheet ul,.note ul,.legend-cell ul{list-style:disc outside;padding-inline-start:1.2em}
+.sheet li,.note li,.legend-cell li,html:lang(fa) :is(.sheet li,.note li,.legend-cell li){padding-left:0;padding-right:0;border-top:0}
+.sheet li::before,.note li::before,html:lang(fa) :is(.sheet li,.note li)::before{content:none!important}
+.sheet li::marker,.note li::marker,.legend-cell li::marker{color:var(--pine)}
+.legend-grid .legend-cell:last-child ul{column-gap:26px}
+.project-detail{margin:0;padding:0;min-width:0;border:0}
+.project-detail>summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--pine-deep);font-weight:700;line-height:1.45}
+.project-detail>summary:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+.project-detail[open]>summary{margin-bottom:8px}
+.portfolio-preview{margin:0 0 16px;min-width:0}
+.portfolio-preview .sheet-img{height:auto;aspect-ratio:16/10;width:100%;margin:0;background:#f3f1e8;border-radius:4px}
+.portfolio-preview .sheet-img img{object-fit:contain;filter:none}
+.portfolio-preview figcaption{font-size:13px;font-weight:600;line-height:1.55;color:var(--ink-soft);margin:7px 0 0}
+html:lang(fa) .portfolio-preview figcaption{font-size:14px;line-height:1.7}
+#copilot-rc22 .copilot-preview{max-width:680px;margin-block:14px 20px}
+#copilot-rc22 .copilot-preview .sheet-img{aspect-ratio:16/10}
+#projects .sheet-img,#archive .sheet-img{height:auto;aspect-ratio:16/10;background:#f3f1e8}
+#projects .sheet-img img,#archive .sheet-img img{object-fit:contain;filter:none}
+.avatar-stage{aspect-ratio:4/4.7}
+.avatar-stage img{object-fit:contain;object-position:center bottom;transform-origin:50% 88%}
+@media(min-width:721px){.project-detail[open]>summary{display:none}}
+@keyframes avatar-mobile-idle{0%,30%,100%{transform:translateY(0) rotate(0)}12%{transform:translateY(-3px) rotate(-1.35deg)}20%{transform:translateY(-2px) rotate(.65deg)}}
+@keyframes avatar-mobile-tap{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-4px) rotate(-1.6deg)}}
+@media(hover:none) and (prefers-reduced-motion:no-preference){
+ .avatar-guide:not([open]) .avatar-stage img{animation:avatar-mobile-idle 5s ease-in-out infinite}
+ .avatar-guide[open] .avatar-stage img{animation:avatar-mobile-tap .55s ease-out both}
+}
+@media(prefers-reduced-motion:reduce){.avatar-stage img{animation:none!important}}
+@media(max-width:720px){
+ .wrap{padding-inline:18px}
+ .section{padding-block:36px}
+ .section-head{margin-bottom:18px}
+ .sheet-grid,.notes-3{gap:16px}
+ .sheet,.note{padding:16px}
+ .sheet h3,.note h3,html:lang(fa) :is(.sheet h3,.note h3){font-size:20px;line-height:1.5;margin-block:8px 10px}
+ .sheet p,.note p,.sheet ul,.note ul,.legend-cell ul,.copilot-intro,.archive-intro,.hero-desc{font-size:16px;line-height:1.65}
+ html:lang(fa) :is(.sheet p,.note p,.sheet ul,.note ul,.legend-cell ul,.copilot-intro,.archive-intro,.hero-desc){font-size:16px;line-height:1.82}
+ .sheet .evidence-note,.note .evidence-note{font-size:14px}
+ .project-detail{border-top:1px solid var(--line);margin-top:12px}
+ .sheet-img,.portfolio-preview .sheet-img{margin-bottom:8px}
+ .portfolio-preview{margin-bottom:12px}
+ .avatar-card{max-width:220px}
+ .avatar-stage{aspect-ratio:4/4.7}
+ #urban-planning-copilot .case-intro{margin-bottom:16px}
+}
+@media(min-width:390px) and (max-width:560px){.navlinks{grid-template-columns:repeat(3,minmax(0,1fr))}.navlinks a{white-space:normal;padding-inline:5px}}
+@media(max-width:720px){
+ #projects .sheet>.sheet-img,#archive .sheet>.sheet-img{width:calc(100% + 32px);max-width:calc(100% + 32px);margin:-16px -16px 12px}
+ #projects .sheet>.project-preview{margin-bottom:8px}
+ .portfolio-preview .sheet-img{margin:0;width:100%;max-width:100%}
+}
