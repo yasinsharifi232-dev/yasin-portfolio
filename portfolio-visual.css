@@ -224,3 +224,10 @@ html:lang(fa) .portfolio-preview figcaption{font-size:14px;line-height:1.7}
  #projects .sheet>.project-preview{margin-bottom:8px}
  .portfolio-preview .sheet-img{margin:0;width:100%;max-width:100%}
 }
+
+/* Original report and article excerpts, with consistent preview geometry. */
+.professional-preview .sheet-img{aspect-ratio:5/4;background:var(--paper-2)}
+.article-preview .sheet-img{aspect-ratio:3/1;background:#fff}
+.professional-preview figcaption,.article-preview figcaption{font-weight:500;min-height:2.8em}
+.avatar-stage img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+@media(max-width:720px){.professional-preview .sheet-img{aspect-ratio:5/4}.article-preview .sheet-img{aspect-ratio:3/1}.professional-preview figcaption,.article-preview figcaption{min-height:0}}
