@@ -237,6 +237,10 @@ html:not(.fa) .kanji.l{left:-.8vw}html:not(.fa) .kanji.r{right:-.7vw}
  :root{--header-room:55px;--caption-room:118px;--timeline-room:82px;--H:min(46dvh,37vw,max(95px,calc(100dvh - var(--header-room) - var(--caption-room) - var(--timeline-room) - 20px)));--caption-top:calc(var(--cy) + var(--H)/2 + 12px)}
  .top{height:52px}.cap{gap:3px}.cap .t,.fa .cap .t{font-size:25px;height:1.45em}.cap .s,.fa .cap .s{font-size:10px;min-height:28px}.cap .y,.fa .cap .y{font-size:10px;min-height:14px}.time{bottom:38px;height:31px}.foot{bottom:8px}.detail{padding-top:76px;padding-bottom:24px}.detail .poster{height:72dvh}
 }
+/* Keep the original arc's depth ordering intact: avoid intersecting rear faces on receding left volumes. */
+html:not(.fa) .kanji{font-family:Georgia,serif;writing-mode:vertical-rl;text-orientation:sideways;transform:none;font-size:min(14vh,10vw);top:12vh;letter-spacing:-.05em;line-height:1}
+html:not(.fa) .kanji.l{left:2.4vw;transform:rotate(180deg)}html:not(.fa) .kanji.r{right:2.4vw;top:10vh;transform:none}
+@media(max-width:767px){html:not(.fa) .kanji{font-size:17vw;top:14vh;opacity:.65}html:not(.fa) .kanji.r{top:12vh}}
 
 </style>
 </head>
@@ -446,7 +450,7 @@ const tapes = [];
 for (let c = 0; c < COPIES; c++) FILMS.forEach((f, i) => {
   const el = document.createElement('div'); el.className = 'tape';
   el.innerHTML = `<div class="face sp" style="${crop('spine-' + f.id)}"></div>
-    <div class="face cv" style="${crop('cover-' + f.id)}"></div><div class="face bk" style="${crop('back-' + f.id)}"></div><div class="face sp2" style="${crop('spine-' + f.id)}"></div><div class="face topedge"></div><div class="face bottomedge"></div>`;
+    <div class="face cv" style="${crop('cover-' + f.id)}"></div><div class="face bk" style="${crop('back-' + f.id)}"></div><div class="face sp2" style="${crop('spine-' + f.id)}"></div>`;
   const v = c * N + i;
   el.addEventListener('pointerenter', () => { hover = v; });
   el.addEventListener('pointerleave', () => { if (hover === v) hover = -1; });
@@ -582,7 +586,7 @@ function frame(now) {
     tp.el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
     tp.el.style.zIndex = Math.round(3000 + z);
     tp.sp.style.setProperty('--shade', Math.min(.6, o * .55 + (1 - sc) * .32).toFixed(3));
-    tp.cv.style.setProperty('--shade', ((1 - o) * .38).toFixed(3)); tp.bk.style.setProperty('--shade',((1 - sc) * .40).toFixed(3)); tp.sp2.style.setProperty('--shade',((1 - sc) * .28).toFixed(3));
+    tp.cv.style.setProperty('--shade', ((1 - o) * .38).toFixed(3)); tp.bk.style.setProperty('--shade',((1 - sc) * .40).toFixed(3)); tp.sp2.style.setProperty('--shade',((1 - sc) * .28).toFixed(3)); tp.bk.style.visibility=(r>=0 && ar<5)?'visible':'hidden'; tp.sp2.style.visibility=ar<.7?'visible':'hidden';
   }
 
   // play button sits on the cover's lower-left corner once it has settled
