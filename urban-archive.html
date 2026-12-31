@@ -195,6 +195,48 @@ body{background:var(--paper)}
  .index-dialog{inset:4vh 3vw;width:94vw;max-height:92vh;padding:14px}.index-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.about-index{grid-template-columns:1fr}.about-index img{height:150px}.about-index p{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.index-item img{transition:none}}
+/* Fit the shelf, caption and timeline into disjoint vertical zones at any viewport height. */
+:root{--header-room:80px;--caption-room:150px;--timeline-room:108px;--H:min(50dvh,37vw,max(125px,calc(100dvh - var(--header-room) - var(--caption-room) - var(--timeline-room) - 36px)));--cy:calc(var(--header-room) + (100dvh - var(--header-room) - var(--caption-room) - var(--timeline-room))/2);--caption-top:calc(var(--cy) + var(--H)/2 + 26px)}
+.cap{top:var(--caption-top);gap:7px;max-height:calc(100dvh - var(--timeline-room) - var(--caption-top) - 5px)}
+.cap .t{font-size:clamp(25px,3.55vw,48px);height:1.28em;line-height:1.25;max-width:min(65vw,700px)}
+.cap .s{font-size:11px;line-height:1.55;min-height:34px;max-height:36px;width:min(78vw,670px);max-width:78vw;letter-spacing:.07em}
+.cap .y{font-size:12px;line-height:1.5;min-height:19px}
+.cap .rule{margin:0}
+.cap .ln > span{position:absolute;inset:0;display:block;width:100%;text-align:center}
+.cap .t > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap .s > span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.arrow{top:calc(var(--caption-top) - 2px);width:44px;height:44px}
+.arrow.l{left:calc(50% - min(31vw,354px) - 40px)}.arrow.r{left:calc(50% + min(31vw,354px))}
+.time{bottom:59px;height:39px}.foot{bottom:20px}
+.face.bk{width:var(--d);left:calc(var(--d)/-2);transform:rotateY(-90deg) translateZ(calc(var(--ws)/2));background-size:100% 100%}
+.face.sp2{width:var(--ws);left:calc(var(--ws)/-2);transform:rotateY(180deg) translateZ(calc(var(--d)/2));background-size:100% 100%}
+.face.topedge,.face.bottomedge{width:var(--ws);height:var(--d);left:calc(var(--ws)/-2);top:calc(var(--d)/-2);background:repeating-linear-gradient(90deg,#cbc4ad 0 2px,#e6decb 2px 4px);border:2px solid #726e5e;box-shadow:none}
+.face.topedge{transform:rotateX(90deg) translateZ(calc(var(--H)/2))}.face.bottomedge{transform:rotateX(-90deg) translateZ(calc(var(--H)/2))}
+html:not(.fa) .kanji{font-family:Georgia,serif;font-size:min(16vh,12vw);letter-spacing:-.05em;top:15vh;background-image:radial-gradient(circle at 50% 50%,rgba(35,65,136,.40) 0 36%,transparent 40%),linear-gradient(rgba(67,85,130,.18),rgba(67,85,130,.18))}
+html:not(.fa) .kanji.l{left:-.8vw}html:not(.fa) .kanji.r{right:-.7vw}
+.fa .cap .t{font-size:clamp(24px,3.25vw,43px);height:1.55em;line-height:1.48}
+.fa .nav,.fa .brand,.fa .foot .lbl{font-size:13px;font-weight:650}
+.fa .cap .s{font-size:13px;letter-spacing:0;line-height:1.5}
+.fa .cap .y{font-size:13px;direction:ltr}
+.fa .detail .meta{direction:ltr;text-align:right}
+.detail .txtcol{min-height:0}.detail .poster{height:min(76dvh,100%)}
+@media (max-width:767px){
+ :root{--header-room:70px;--caption-room:132px;--timeline-room:105px;--H:min(70vw,43dvh,max(110px,calc(100dvh - var(--header-room) - var(--caption-room) - var(--timeline-room) - 28px)));--caption-top:calc(var(--cy) + var(--H)/2 + 20px)}
+ .cap{gap:4px}.cap .t{font-size:clamp(20px,5.75vw,28px);max-width:76vw;height:1.4em;line-height:1.35}
+ .fa .cap .t{font-size:clamp(22px,6.1vw,28px);height:1.65em;line-height:1.55}
+ .cap .s,.fa .cap .s{font-size:11px;line-height:1.5;min-height:33px;max-height:34px;width:82vw;max-width:82vw}
+ .cap .y,.fa .cap .y{font-size:11px;min-height:17px}
+ .arrow{top:calc(var(--caption-top) - 4px);bottom:auto;width:34px;height:40px}
+ .arrow.l{left:3px}.arrow.r{left:auto;right:3px}
+ .arrow svg{width:20px}.time{bottom:49px}.foot{bottom:12px}
+ .fa .nav,.fa .brand,.fa .foot .lbl{font-size:10px}
+ .detail .poster{height:43dvh}.detail .txtcol{padding-bottom:26px}
+ html:not(.fa) .kanji{font-size:19vw;top:20vh;opacity:.65}
+}
+@media (max-height:570px) and (min-width:768px){
+ :root{--header-room:55px;--caption-room:118px;--timeline-room:82px;--H:min(46dvh,37vw,max(95px,calc(100dvh - var(--header-room) - var(--caption-room) - var(--timeline-room) - 20px)));--caption-top:calc(var(--cy) + var(--H)/2 + 12px)}
+ .top{height:52px}.cap{gap:3px}.cap .t,.fa .cap .t{font-size:25px;height:1.45em}.cap .s,.fa .cap .s{font-size:10px;min-height:28px}.cap .y,.fa .cap .y{font-size:10px;min-height:14px}.time{bottom:38px;height:31px}.foot{bottom:8px}.detail{padding-top:76px;padding-bottom:24px}.detail .poster{height:72dvh}
+}
 
 </style>
 </head>
@@ -267,6 +309,15 @@ const source=fa?'fa.html':'index.html';
 const L=(en,pe)=>fa?pe:en;
 document.documentElement.lang=fa?'fa':'en';
 document.documentElement.classList.toggle('fa',fa);
+const qa = new URLSearchParams(location.search).get('preview');
+if(qa==='phone'){
+ const params=new URLSearchParams(location.search),w=Math.max(300,Math.min(500,Number(params.get('width'))||390)),h=Math.max(520,Math.min(950,Number(params.get('height'))||700));
+ params.delete('preview');params.delete('width');params.delete('height');
+ document.body.innerHTML='';document.body.style.cssText='display:grid;place-items:center;min-height:100vh;background:#252723;cursor:default';
+ const frame=document.createElement('iframe');frame.title='Mobile preview';frame.src=location.pathname+'?'+params.toString();frame.style.cssText='width:'+w+'px;height:'+h+'px;border:6px solid #525650;border-radius:20px;box-shadow:0 12px 50px #0009;box-sizing:content-box';document.body.append(frame);return;
+}
+document.querySelector('.kanji.l').textContent=L('URBAN','شهر');
+document.querySelector('.kanji.r').textContent=L('ATLAS','اطلس');
 document.title=L('Yasin Sharifi — Urban Archive','یاسین شریفی — آرشیو شهری');
 document.querySelector('#brand').href=source;
 document.querySelector('#originalLink').href=source;
@@ -295,10 +346,10 @@ sections.forEach(([sid,sel,g])=>{
  section.querySelectorAll(sel).forEach(card=>{
   const heading=card.querySelector('h3')?.textContent.trim();if(!heading)return;
   const img=card.querySelector('img');const tag=card.querySelector('.sheet-tag,.tagrow')?.textContent.trim().replace(/\s+/g,' ')||g;
-  const p=[...card.querySelectorAll('p')].find(x=>!x.classList.contains('project-image-caption')&&!x.classList.contains('evidence-note'))?.textContent.trim()||'';
+  const p=[...card.querySelectorAll('p')].filter(x=>!x.classList.contains('project-image-caption')&&!x.classList.contains('evidence-note')).map(x=>x.textContent.trim()).find(Boolean)||card.querySelector('.role')?.textContent.trim()||[...card.querySelectorAll('li')].map(x=>x.textContent.trim()).join(' · ')||heading;
   const status=card.querySelector('.evidence-note')?.textContent.trim();
   const i=FILMS.length, id=card.id||sid;
-  FILMS.push({id:'vol'+i,t:shortLabels[i]?shortLabels[i][fa?1:0]:heading,fullTitle:heading,ro:tag,g,y:i+1,p:p+(status?' '+status:''),link:source+'#'+id,img:img?.getAttribute('src'),pal:palettes[i%palettes.length],cover:'',spine:''});
+  FILMS.push({id:'vol'+i,t:shortLabels[i]?shortLabels[i][fa?1:0]:heading,fullTitle:heading,ro:tag,g,y:i+1,p:p+(status?' '+status:''),link:source+'#'+id,img:img?.getAttribute('src'),pal:palettes[i%palettes.length],cover:'',spine:'',back:''});
  });
 });
 if(!FILMS.length){loader.textContent=L('No projects found.','پروژه‌ای یافت نشد.');return}
@@ -312,41 +363,78 @@ function wrapText(ctx,text,x,y,width,lineHeight,maxLines=5){
   out.forEach((v,i)=>ctx.fillText(v,x,y+i*lineHeight));return out.length;
 }
 function makeTexture(f,img){
- let c=document.createElement('canvas');c.width=474;c.height=900;let g=c.getContext('2d');const [bg,ink,accent]=f.pal;
- g.fillStyle=bg;g.fillRect(0,0,474,900);
- // Paper binding, printed rules and subtle physical texture; artwork is the actual public project preview.
- let rnd=f.y*1141;function rand(){rnd=(rnd*1664525+1013904223)>>>0;return rnd/4294967296}
- for(let i=0;i<6500;i++){g.fillStyle=rand()<.5?'rgba(0,0,0,.065)':'rgba(255,255,255,.065)';g.fillRect(rand()*474,rand()*900,1+rand()*2,1+rand()*2)}
- g.fillStyle='rgba(0,0,0,.16)';g.fillRect(0,0,13,900);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(13,0,3,900);
- let x=fa?435:38;g.textAlign=fa?'right':'left';g.direction=fa?'rtl':'ltr';g.fillStyle=ink;g.font='600 15px '+uiFont;g.fillText(L('YASIN SHARIFI  /  URBAN ARCHIVE','یاسین شریفی  /  آرشیو شهری'),x,45);
- g.strokeStyle=ink;g.globalAlpha=.7;g.beginPath();g.moveTo(38,66);g.lineTo(436,66);g.stroke();g.globalAlpha=1;
- g.fillStyle=accent;g.font='700 18px '+uiFont;g.fillText(L('VOL. ','جلد ')+String(f.y).padStart(2,'0'),x,103);
- g.fillStyle=ink;g.font=(fa?'800 ':'700 ')+'47px '+font;wrapText(g,f.t,x,161,395,fa?61:53,4);
- // The actual project image is contained, not distorted or fabricated.
- const panel={x:38,y:330,w:398,h:409};
- g.fillStyle='#efece3';g.fillRect(panel.x,panel.y,panel.w,panel.h);
- if(img&&img.naturalWidth){let sc=Math.min(panel.w/img.naturalWidth,panel.h/img.naturalHeight);let w=img.naturalWidth*sc,h=img.naturalHeight*sc;g.drawImage(img,panel.x+(panel.w-w)/2,panel.y+(panel.h-h)/2,w,h)}
- else {g.fillStyle=bg;g.globalAlpha=.92;g.fillRect(panel.x,panel.y,panel.w,panel.h);g.globalAlpha=1;g.strokeStyle=ink;g.lineWidth=1;for(let i=0;i<7;i++){g.beginPath();g.ellipse(237,535,35+i*23,48+i*23,-.52,0,Math.PI*2);g.stroke()}g.textAlign='center';g.fillStyle=ink;g.font='700 73px '+font;g.fillText(String(f.y).padStart(2,'0'),237,558);g.textAlign=fa?'right':'left'}
- g.fillStyle=ink;g.font='600 17px '+uiFont;wrapText(g,f.g,x,781,397,24,2);
- g.strokeStyle=ink;g.globalAlpha=.6;g.beginPath();g.moveTo(38,836);g.lineTo(436,836);g.stroke();g.globalAlpha=1;
- g.font='600 14px '+uiFont;g.fillText(L('TEHRAN  /  SELECTED WORK','تهران  /  پرونده پروژه'),x,865);
- const spine=document.createElement('canvas');spine.width=142;spine.height=840;const q=spine.getContext('2d');
- q.fillStyle=bg;q.fillRect(0,0,142,840);let grad=q.createLinearGradient(0,0,142,0);grad.addColorStop(0,'#0005');grad.addColorStop(.14,'#ffffff14');grad.addColorStop(.8,'#ffffff03');grad.addColorStop(1,'#0007');q.fillStyle=grad;q.fillRect(0,0,142,840);
- q.strokeStyle=ink;q.globalAlpha=.6;for(let y of [65,782]){q.beginPath();q.moveTo(15,y);q.lineTo(127,y);q.stroke()}q.globalAlpha=1;q.fillStyle=accent;q.fillRect(12,82,118,19);
- q.fillStyle=ink;q.textAlign='center';q.font='700 29px '+uiFont;q.fillText(String(f.y).padStart(2,'0'),71,48);
- q.save();q.translate(71,425);q.rotate(-Math.PI/2);q.textAlign='center';q.direction=fa?'rtl':'ltr';q.font=(fa?'700 33px ':'700 37px ')+font;
- let sp=f.t;while(q.measureText(sp).width>622&&q.font.includes('37px'))q.font=q.font.replace('37px','29px');
- q.fillText(sp,0,13,620);q.restore();
- q.font='600 13px '+uiFont;q.fillText('YS',71,812);
- f.cover=c.toDataURL('image/webp',.94);f.spine=spine.toDataURL('image/webp',.92);
+ const [bg,ink,accent]=f.pal;
+ const num=String(f.y).padStart(2,'0'), light=['#e3d6b8','#e8e4d7'].includes(bg);
+ const c=document.createElement('canvas');c.width=474;c.height=900;const g=c.getContext('2d');
+ function material(ctx,w,h,base){
+  ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
+  let seed=f.y*1141;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+  for(let i=0;i<6000;i++){ctx.fillStyle=rand()<.5?'rgba(0,0,0,.048)':'rgba(255,255,255,.052)';ctx.fillRect(rand()*w,rand()*h,1+rand()*1.7,1+rand()*1.7)}
+ }
+ function binding(ctx,w,h){
+  const grad=ctx.createLinearGradient(0,0,20,0);grad.addColorStop(0,'#0006');grad.addColorStop(.58,'#0001');grad.addColorStop(1,'#0000');ctx.fillStyle=grad;ctx.fillRect(0,0,20,h);
+  ctx.strokeStyle=light?'#2224':'#fff4';ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(14,h);ctx.stroke();ctx.strokeStyle=light?'#0002':'#fff2';ctx.strokeRect(1,1,w-2,h-2)
+ }
+ function textStyle(ctx,size,weight=600,family=uiFont){ctx.fillStyle=ink;ctx.font=weight+' '+size+'px '+family;ctx.textAlign=fa?'right':'left';ctx.direction=fa?'rtl':'ltr'}
+ const x=fa?436:38;
+ material(g,474,900,bg);
+ // Typography first. Each title is independently sized and must fit at least two lines.
+ textStyle(g,17,700);g.fillText(L('YASIN SHARIFI  /  URBAN ARCHIVE','یاسین شریفی  /  آرشیو شهری'),x,45);
+ g.strokeStyle=ink;g.globalAlpha=.55;g.beginPath();g.moveTo(38,67);g.lineTo(436,67);g.stroke();g.globalAlpha=1;
+ textStyle(g,19,800);g.fillStyle=light?ink:accent;g.fillText(L('VOLUME ','جلد ')+num,x,105);
+ let size=fa?54:56; textStyle(g,size,700,font);
+ while(g.measureText(f.t).width>398 && size>36){size-=2;textStyle(g,size,700,font)}
+ // Long titles can wrap; no hidden or unlabelled cover.
+ wrapText(g,f.t,x,169,398,fa?61:56,3);
+ // Frame-free printed artwork with an editorial colour treatment, chosen from the actual source.
+ // The complete unmodified source is available through the project detail link.
+ if(img&&img.naturalWidth&&img.naturalHeight){
+  const artW=474, naturalH=artW*img.naturalHeight/img.naturalWidth, artH=Math.max(280,Math.min(500,naturalH));
+  const top=Math.round(512-artH/2), scale=Math.max(artW/img.naturalWidth,artH/img.naturalHeight);
+  const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+  g.save();g.beginPath();g.rect(0,top,474,artH);g.clip();
+  g.drawImage(img,(474-w)/2,top+(artH-h)/2,w,h);
+  // A subtle coloured ink glaze makes the art feel printed on the same book stock.
+  g.globalCompositeOperation='multiply';g.globalAlpha=light?.07:.105;g.fillStyle=bg;g.fillRect(0,top,474,artH);g.restore();
+  // Thin colour rails join artwork and binding without creating a pasted white box.
+  g.fillStyle=accent;g.fillRect(0,top,474,5);g.fillRect(0,top+artH-5,474,5);
+  g.fillStyle=light?'#142d2777':'#ffffff77';g.fillRect(38,top+artH+14,60,2);
+ } else {
+  // A typographic research cover instead of fabricating a photograph.
+  g.strokeStyle=ink;g.globalAlpha=.6;g.lineWidth=1.5;
+  for(let i=0;i<8;i++){g.beginPath();g.ellipse(237,520,42+i*22,55+i*21,-.42,0,Math.PI*2);g.stroke()}
+  g.globalAlpha=1;textStyle(g,19,700);g.textAlign='center';g.fillText(L('RESEARCH IN PROGRESS','پژوهش در حال انجام'),237,535,390);
+ }
+ textStyle(g,21,750);wrapText(g,f.g,x,800,398,26,2);
+ g.strokeStyle=ink;g.globalAlpha=.56;g.beginPath();g.moveTo(38,841);g.lineTo(436,841);g.stroke();g.globalAlpha=1;
+ textStyle(g,15,650);g.fillText(L('TEHRAN  /  SELECTED WORK','تهران  /  پرونده پروژه'),x,873);
+ binding(g,474,900);
+ // Readable spine with title, issue number and imprint on both visible narrow faces.
+ const spine=document.createElement('canvas');spine.width=142;spine.height=840;const q=spine.getContext('2d');material(q,142,840,bg);
+ const grad=q.createLinearGradient(0,0,142,0);grad.addColorStop(0,'#0007');grad.addColorStop(.16,'#ffffff14');grad.addColorStop(.83,'#ffffff03');grad.addColorStop(1,'#0006');q.fillStyle=grad;q.fillRect(0,0,142,840);
+ q.strokeStyle=ink;q.globalAlpha=.65;for(let y of [65,782]){q.beginPath();q.moveTo(15,y);q.lineTo(127,y);q.stroke()}q.globalAlpha=1;q.fillStyle=accent;q.fillRect(12,82,118,19);
+ q.fillStyle=ink;q.textAlign='center';q.direction='ltr';q.font='700 31px '+uiFont;q.fillText(num,71,48);
+ q.save();q.translate(71,425);q.rotate(-Math.PI/2);q.textAlign='center';q.direction=fa?'rtl':'ltr';let sz=fa?40:43;q.font='700 '+sz+'px '+font;while(q.measureText(f.t).width>620&&sz>24){sz-=2;q.font='700 '+sz+'px '+font}q.fillText(f.t,0,14,620);q.restore();
+ q.font='700 16px '+uiFont;q.fillText('YS',71,812);
+ // A real fourth face: language-matched back cover, without foreign-language decoration.
+ const back=document.createElement('canvas');back.width=474;back.height=900;const r=back.getContext('2d');material(r,474,900,bg);
+ textStyle(r,17,700);r.fillText(L('URBAN ARCHIVE  /  VOLUME ','آرشیو شهری  /  جلد ')+num,x,57);
+ r.strokeStyle=ink;r.globalAlpha=.6;r.beginPath();r.moveTo(38,80);r.lineTo(436,80);r.stroke();r.globalAlpha=1;
+ textStyle(r,39,700,font);const lines=wrapText(r,f.t,x,145,398,48,3);
+ textStyle(r,20,700);r.fillStyle=light?ink:accent;wrapText(r,f.g,x,155+lines*48,398,28,2);
+ textStyle(r,23,500);wrapText(r,f.p,x,285,398,37,12);
+ r.strokeStyle=ink;r.globalAlpha=.6;r.beginPath();r.moveTo(38,795);r.lineTo(436,795);r.stroke();r.globalAlpha=1;
+ textStyle(r,19,700);r.fillText(L('YASIN SHARIFI','یاسین شریفی'),x,840);textStyle(r,14,600);r.fillText(L('URBAN PLANNING & RESEARCH','برنامه‌ریزی و پژوهش شهری'),x,873);
+ binding(r,474,900);
+ f.cover=c.toDataURL('image/webp',.94);f.spine=spine.toDataURL('image/webp',.93);f.back=back.toDataURL('image/webp',.91);
 }
 const pending=FILMS.map(f=>new Promise(resolve=>{
  if(!f.img){makeTexture(f,null);return resolve()}
  const im=new Image();let done=false;const finish=()=>{if(done)return;done=true;try{makeTexture(f,im)}catch{makeTexture(f,null)}resolve()};
- im.onload=finish;im.onerror=finish;im.src=f.img;setTimeout(finish,4200);
+ im.onload=finish;im.onerror=finish;im.src=f.img;setTimeout(finish,7500);
 }));
 await Promise.all(pending);loader.classList.add('hidden');
-function crop(k){const f=FILMS.find(f=>k.endsWith(f.id)&&k.split('-')[1]===f.id);return 'background-image:url('+ (k.startsWith('spine')?f.spine:f.cover)+')'}
+function crop(k){const [face,id]=k.split('-'), f=FILMS.find(f=>f.id===id);return 'background-image:url('+ (face==='spine'?f.spine:face==='back'?f.back:f.cover)+')'}
 
 const N = FILMS.length, COPIES = 3, START = 0;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -358,13 +446,13 @@ const tapes = [];
 for (let c = 0; c < COPIES; c++) FILMS.forEach((f, i) => {
   const el = document.createElement('div'); el.className = 'tape';
   el.innerHTML = `<div class="face sp" style="${crop('spine-' + f.id)}"></div>
-    <div class="face cv" style="${crop('cover-' + f.id)}"></div>`;
+    <div class="face cv" style="${crop('cover-' + f.id)}"></div><div class="face bk" style="${crop('back-' + f.id)}"></div><div class="face sp2" style="${crop('spine-' + f.id)}"></div><div class="face topedge"></div><div class="face bottomedge"></div>`;
   const v = c * N + i;
   el.addEventListener('pointerenter', () => { hover = v; });
   el.addEventListener('pointerleave', () => { if (hover === v) hover = -1; });
   el.addEventListener('click', e => { if (dragMoved) return; const r = rel(v, s); if (Math.abs(r) < .5) openDetail(); else go(Math.round(T + r)); });
   stage.appendChild(el);
-  tapes.push({el, sp: el.children[0], cv: el.children[1], v, lift: 0});
+  tapes.push({el, sp: el.children[0], cv: el.children[1], bk: el.children[2], sp2: el.children[3], v, lift: 0}); el.dataset.project=f.t; el.setAttribute("aria-label",f.fullTitle);
 });
 
 /* ---------- geometry ---------- */
@@ -415,16 +503,13 @@ const go = t => { T = t; };
 measure(); addEventListener('resize', measure);
 
 /* ---------- caption swapping (mask slide, no fades) ---------- */
-function swap(el, html, dir) {
-  const olds = [...el.children], nu = document.createElement('span'); nu.textContent = html; el.appendChild(nu);
-  if (!olds.length || reduce) { olds.forEach(o => o.remove()); return; }
-  const k = {duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both'};
-  nu.animate([{transform: `translateY(${dir * 105}%)`}, {transform: 'translateY(0)'}], k);
-  olds.forEach(old => {
-    if (old.dataset.out) return; old.dataset.out = 1;
-    const from = getComputedStyle(old).transform; old.getAnimations().forEach(a => a.cancel());
-    old.animate([{transform: from === 'none' ? 'translateY(0)' : from}, {transform: `translateY(${-dir * 105}%)`}], k).onfinish = () => old.remove();
-  });
+function swap(el, text, dir) {
+  const prior=el.dataset.value||'', nu=document.createElement('span');nu.textContent=text;el.dataset.value=text;
+  el.replaceChildren();if (!prior || reduce){el.append(nu);return}
+  const old=document.createElement('span');old.textContent=prior;el.append(old,nu);
+  const k={duration:440,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'};
+  nu.animate([{transform:'translateY('+dir*105+'%)'},{transform:'translateY(0)'}],k);
+  old.animate([{transform:'translateY(0)'},{transform:'translateY('+(-dir*105)+'%)'}],k).onfinish=()=>old.remove();
 }
 function setActive(i, dir) {
   if (i === active) return; active = i; const f = FILMS[i];
@@ -497,7 +582,7 @@ function frame(now) {
     tp.el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
     tp.el.style.zIndex = Math.round(3000 + z);
     tp.sp.style.setProperty('--shade', Math.min(.6, o * .55 + (1 - sc) * .32).toFixed(3));
-    tp.cv.style.setProperty('--shade', ((1 - o) * .82).toFixed(3));
+    tp.cv.style.setProperty('--shade', ((1 - o) * .38).toFixed(3)); tp.bk.style.setProperty('--shade',((1 - sc) * .40).toFixed(3)); tp.sp2.style.setProperty('--shade',((1 - sc) * .28).toFixed(3));
   }
 
   // play button sits on the cover's lower-left corner once it has settled
